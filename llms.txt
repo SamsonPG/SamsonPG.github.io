@@ -33,7 +33,7 @@ Samson P G (Samson PG, GitHub: SamsonPG) is an AI-native product builder based i
 - [Acsaven](https://acsaven.com) — studio hub for the Try family
 - [20X](https://www.20x.io/) — healthcare staffing CRM (team product at Benagon; he delivered features with AI tools)
 - [RecruitBee](https://byteriver.tech/recruitbee) — candidate management & hiring workflows (Benagon / ByteRiver Group)
-- [SoundShoppie demo](https://samsonpg.github.io/static/soundshoppie/) — independent MERN ecommerce with a checkout (payments in test mode)
+- [SoundShoppie](https://soundshoppie.onrender.com/) — independent MERN ecommerce with a checkout, live on Render (payments in test mode)
 - [@acsaven/astro-ops](https://www.npmjs.com/package/@acsaven/astro-ops) — Astro production build gates (npm, MIT)
 - [Scout VS Code](https://marketplace.visualstudio.com/items?itemName=trytokka.scout-ai-spend-tracker) — AI spend in the status bar
 

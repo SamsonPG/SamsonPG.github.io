@@ -66,7 +66,9 @@ This portfolio documents **clickable proof**: live product URLs, offline demos, 
 
 ### SoundShoppie
 - Brototype training project (2023), built with ChatGPT assistance: MERN ecommerce with OTP auth, cart, admin, cash on delivery, Razorpay and PayPal in test mode, AWS
-- Demo: https://samsonpg.github.io/static/soundshoppie/
+- Revived 2026 with Claude Code: security fixes, free hosting on Render + MongoDB Atlas
+- Live: https://soundshoppie.onrender.com/
+- Offline demo: https://samsonpg.github.io/static/soundshoppie/
 - Video: https://youtu.be/EKhRnjEeuRE
 - Source: https://github.com/SamsonPG/soundShoppie-2023
 
