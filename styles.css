@@ -1594,6 +1594,7 @@ section.block:target {
   font-size: 1.35rem; color: var(--ink); letter-spacing: -0.03em;
 }
 .feature__links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.15rem; }
+.feature__note { margin-top: 0.7rem; font-size: 0.85rem; color: var(--muted); }
 .feature__media { display: grid; gap: 0.65rem; }
 .shot {
   position: relative; display: block; overflow: hidden;

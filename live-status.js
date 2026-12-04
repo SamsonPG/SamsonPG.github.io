@@ -93,7 +93,16 @@
     })
   }
 
+  // Free hosts that sleep when idle (data-wake): send one quiet request at load so the
+  // site is awake by the time someone clicks. The link itself always stays live.
+  function wake() {
+    document.querySelectorAll('[data-wake]').forEach(function (el) {
+      try { fetch(el.getAttribute('data-wake'), { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }).catch(function () {}) } catch (e) {}
+    })
+  }
+
   function schedule() {
+    wake()
     if (typeof requestIdleCallback === 'function') {
       requestIdleCallback(runProbes, { timeout: 2500 })
     } else {
