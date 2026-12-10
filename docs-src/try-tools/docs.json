@@ -1,7 +1,27 @@
 {
-  "meta": { "kicker": "Acsaven · Try tools · as built", "date": "2026-12-10", "source": "acsaven.com" },
+  "meta": {
+    "kicker": "Acsaven · Try tools · as built",
+    "date": "2026-12-10",
+    "source": "acsaven.com"
+  },
   "docs": [
-    { "file": "architecture.md", "out": "Try-Tools-Architecture-2026", "title": "Try tools — architecture & system design", "subtitle": "TryQuickImg, TryDevSnip, TryCalculatingNow and acsaven.com: about 250 static pages where every tool runs in the visitor's browser." },
-    { "file": "astro-ops.md", "out": "astro-ops-Production-Gates-2026", "title": "Try tools — @acsaven/astro-ops, production gates for Astro", "subtitle": "The seven build gates extracted from four live sites into one npm package." }
+    {
+      "file": "architecture.md",
+      "out": "Try-Tools-Architecture-2026",
+      "title": "Try tools — architecture & system design",
+      "subtitle": "TryQuickImg, TryDevSnip, TryCalculatingNow and acsaven.com: about 250 static pages where every tool runs in the visitor's browser."
+    },
+    {
+      "file": "astro-ops.md",
+      "out": "astro-ops-Production-Gates-2026",
+      "title": "Try tools — @acsaven/astro-ops, production gates for Astro",
+      "subtitle": "The seven build gates extracted from four live sites into one npm package."
+    },
+    {
+      "file": "routes.md",
+      "out": "Try-Tools-Pages-Endpoints-2026",
+      "title": "Try tools — pages, endpoints & data (as built)",
+      "subtitle": "Each site's page files and Worker routes, read straight from the code."
+    }
   ]
 }

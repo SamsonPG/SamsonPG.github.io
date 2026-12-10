@@ -67,3 +67,89 @@ The agent's final answer isn't grounded as strictly as `/ask` (it once quoted a 
 ## Stack
 
 Cloudflare Workers, Workers AI (Llama 3.3 70B, 3.1 8B, 3.2 3B; bge-base embeddings), Vectorize, KV, plain JavaScript modules, Node test runner (18 tests, no network). Built with Claude Code; I set the questions, the rules and the measurements, and reviewed every result.
+
+## Code map
+
+Every file and call in the repository, drawn by GitDiagram from the code and checked against it (each named file exists; every arrow matches a real call).
+
+```mermaid
+flowchart TD
+
+subgraph group_corpus_pipeline["Corpus pipeline"]
+  node_fetch_corpus["Corpus fetcher<br/>[fetch-corpus.mjs]"]
+  node_build_corpus["Corpus builder<br/>[build-corpus.mjs]"]
+  node_clean_corpus["Clean corpus snapshot"]
+  node_ingest_script["Ingest script<br/>[ingest.mjs]"]
+end
+
+subgraph group_retrieval_answer["Retrieval and answer"]
+  node_chunking["Content-aware chunking<br/>[chunk.mjs]"]
+  node_vectorize[("Vectorize index")]
+  node_answer["Retrieval and generation<br/>[answer.mjs]"]
+  node_prompt["Grounded prompt boundary<br/>[prompt.mjs]"]
+  node_workers_ai{{"Workers AI"}}
+end
+
+subgraph group_http_interface["HTTP interface"]
+  node_worker["Cloudflare Worker API<br/>[worker.mjs]"]
+  node_ui["Single-page interface<br/>[ui.mjs]"]
+  node_theme["Shared theme tokens<br/>[theme.mjs]"]
+end
+
+subgraph group_agent_group["Agent"]
+  node_agent["Tool-calling agent<br/>[agent.mjs]"]
+end
+
+subgraph group_measurement_group["Eval and security"]
+  node_eval_runner["Eval runner<br/>[run.mjs]"]
+  node_golden_set["Golden question set<br/>[golden-set.json]"]
+  node_eval_results["Eval results<br/>[results.json]"]
+  node_security_tests["Injection test harness<br/>[injection.mjs]"]
+  node_injection_results["Injection results"]
+  node_results_page["Static results page"]
+end
+
+node_visitor(("Visitor"))
+node_provider_docs(("Provider documentation"))
+
+node_visitor -->|"asks pricing question"| node_worker
+node_worker -->|"serves page"| node_ui
+node_worker -->|"calls streaming answer"| node_answer
+node_worker -->|"calls agent"| node_agent
+node_worker -.->|"upserts vectors"| node_vectorize
+node_ui -->|"uses tokens"| node_theme
+node_answer -->|"builds messages"| node_prompt
+node_answer -->|"queries vectors"| node_vectorize
+node_answer -->|"embeds the question, generates the answer"| node_workers_ai
+node_agent -->|"retrieves corpus chunks"| node_answer
+node_agent -->|"neutralises retrieved text"| node_prompt
+node_agent -->|"runs tool loop"| node_workers_ai
+node_provider_docs -->|"provides source pages"| node_fetch_corpus
+node_fetch_corpus -.->|"extracts clean text"| node_build_corpus
+node_build_corpus -.->|"writes typed blocks"| node_clean_corpus
+node_ingest_script -->|"reads typed blocks"| node_clean_corpus
+node_ingest_script -->|"calls chunkDocument"| node_chunking
+node_ingest_script -->|"posts chunks"| node_worker
+node_eval_runner -->|"reads golden questions"| node_golden_set
+node_eval_runner -->|"calls deployed endpoints"| node_worker
+node_eval_runner -->|"writes scores"| node_eval_results
+node_security_tests -->|"posts poisoned documents"| node_worker
+node_security_tests -->|"writes attack report"| node_injection_results
+node_results_page -->|"reads eval results"| node_eval_results
+node_results_page -->|"reads injection results"| node_injection_results
+node_results_page -->|"uses shared theme"| node_theme
+
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_fetch_corpus,node_build_corpus,node_clean_corpus,node_ingest_script toneBlue
+class node_chunking,node_vectorize,node_answer,node_prompt,node_workers_ai toneAmber
+class node_worker,node_ui,node_theme toneMint
+class node_agent toneRose
+class node_eval_runner,node_golden_set,node_eval_results,node_security_tests,node_injection_results,node_results_page,node_visitor,node_provider_docs toneIndigo
+```

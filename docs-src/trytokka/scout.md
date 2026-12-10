@@ -5,16 +5,41 @@
 ## How it works
 
 ```mermaid
-flowchart LR
-  subgraph VS[VS Code]
-    SB[Status bar item] --- SP[Sidebar webview: spend panel]
-    EXT[extension.ts: timer, commands] --> SB
-    EXT --> SP
-    EXT --> SEC[SecretStorage: widget token in the OS keychain]
+flowchart TD
+  DEV((Developer))
+  subgraph CORE["Runtime core"]
+    EXT["Extension controller<br/><code>extension.ts</code>"]
+    API["Widget API client<br/><code>api.ts</code>"]
+    DEMO["Demo spend data<br/><code>demo.ts</code>"]
+    PSY["Spend state<br/><code>psychology.ts</code>"]
+    STO["Secure storage<br/><code>storage.ts</code>"]
   end
-  EXT -->|GET /api/widget-summary, read-only token| T[trytokka.com]
-  T -->|cached 60 s per user in Redis| C[(Upstash Redis)]
-  T --> D[(Supabase)]
+  subgraph UI["Presentation"]
+    SB["Status bar<br/><code>statusBar.ts</code>"]
+    SP["Sidebar spend panel<br/><code>sidebarProvider.ts</code>"]
+  end
+  subgraph SERVER["TryTokka"]
+    T["Widget summary<br/><code>GET /api/widget-summary</code>"]
+    C[("Upstash Redis<br/><code>60 s cache per user</code>")]
+    D[("Supabase Postgres")]
+  end
+  KEY[("VS Code SecretStorage<br/><code>OS keychain</code>")]
+  DEV -->|runs commands| EXT
+  EXT -->|fetches spend| API
+  EXT -->|Try Demo| DEMO
+  EXT -->|computes state| PSY
+  EXT -->|owns| STO
+  STO -->|widget token| KEY
+  API -->|read-only token| T
+  T -->|cached| C
+  T -->|reads| D
+  EXT -->|updates| SB
+  EXT -->|updates| SP
+  SB -->|opens| SP
+  class EXT,API,DEMO,PSY,STO blue
+  class SB,SP amber
+  class T,C,D mint
+  class KEY sand
 ```
 
 - **One read-only endpoint.** Scout makes GET requests to `/api/widget-summary` with a widget token. The token can only read the summary; it can't change settings, see keys or start a sync. Tokens are hashed at rest on the server (migration 055).
@@ -34,3 +59,9 @@ The token lives in VS Code's encrypted `SecretStorage`; no API keys are ever sto
 ## Build and release
 
 TypeScript compiled to `out/extension.js`, VS Code engine `^1.85.0`. Published to the VS Code Marketplace and Open VSX with `vsce` and `ovsx` (both need Node 22 or later). The manifest is edited as plain text with ASCII `\u` escapes so the Marketplace renders the icon text correctly.
+
+## Reference: commands, settings and URLs
+
+Generated from the extension's `package.json` and `src/constants.ts`.
+
+<!-- include: scout.generated.md -->

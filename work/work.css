@@ -34,9 +34,13 @@
 .repo { margin: 0 0 1rem; }
 .repo__name { margin: 0 0 .45rem; font-weight: 700; color: var(--ink); }
 .repo__name code { font-weight: 500; color: var(--muted); font-size: .9em; }
-/* Code map: GitDiagram's light palette, so it sits on a white canvas in both themes; wide diagrams scroll inside it. */
+/* Code map: GitDiagram's own exported picture (its light palette in both themes); click opens the interactive version. */
 .code-map { margin: 1.25rem 0 0; }
-.code-map__canvas { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1rem; overflow-x: auto; box-shadow: var(--shadow); }
-.code-map__canvas svg { display: block; width: 100%; min-width: 46rem; height: auto; }
-.code-map__canvas a:hover rect, .code-map__canvas a:focus-visible rect { stroke-width: 3px; }
+.code-map__canvas { display: block; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); background: #f3e8fd; }
+.code-map__canvas img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
+.code-map__canvas:hover img, .code-map__canvas:focus-visible img { transform: scale(1.01); }
 .code-map figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; max-width: 48rem; }
+/* Inside the homepage shell (top bar + profile sidebar): its own padding, and a readable width for the content. */
+.work-page .main.work { max-width: none; margin: 0; padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 4vw, 3rem) 3rem; }
+.work-page .work > * { max-width: 68rem; }
+@media (max-width: 959px) { .work-page .persona { display: none; } } /* phones: the dock's "Me" opens the profile on the homepage */

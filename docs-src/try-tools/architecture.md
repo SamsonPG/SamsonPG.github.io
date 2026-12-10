@@ -5,13 +5,31 @@ The Try family is three free web tools from my studio Acsaven: **TryQuickImg** (
 ## Request path
 
 ```mermaid
-flowchart TB
-  V[Visitor] --> CF[Cloudflare edge]
-  CF --> WK[worker.js: HTTPS, strip www, security headers CSP + HSTS]
-  WK --> A[(Static assets: Astro build in dist/)]
-  A --> P[Page HTML + one small script per tool]
-  P --> BR[Browser APIs do the work: Canvas, Web Crypto, pdf-lib, heic-to, selfie segmentation]
-  BR --> DL[Result offered as a download, never uploaded]
+flowchart TD
+  V((Visitor))
+  subgraph EDGE["Cloudflare"]
+    WK["Worker: HTTPS, headers, small APIs<br/><code>worker.js</code>"]
+    KV[("KV: page ratings")]
+  end
+  subgraph BUILD["Astro build (dist/)"]
+    PG["Tool pages<br/><code>src/pages/*.astro</code>"]
+    LY["Shared layout + SEO<br/><code>src/layouts/</code>"]
+    SC["One script per tool<br/><code>src/scripts/*.ts</code>"]
+  end
+  subgraph BROWSER["In the visitor's browser"]
+    API["Canvas · Web Crypto · pdf-lib · pdf.js · heic-to · MediaPipe"]
+    DL["Result as a download<br/><code>never uploaded</code>"]
+  end
+  V --> WK
+  WK -->|serves| PG
+  WK -->|/api/rate| KV
+  PG --> LY
+  PG -->|imports| SC
+  SC -->|runs| API
+  API --> DL
+  class WK,KV indigo
+  class PG,LY,SC blue
+  class API,DL mint
 ```
 
 No server code touches a user's file. The Worker only serves files and adds headers; the browser does the processing with Canvas, Web Crypto and bundled libraries (pdf-lib and pdf.js for PDFs, heic-to for iPhone photos, MediaPipe selfie segmentation for background removal). **No third-party scripts, fonts or trackers load at runtime**; everything is bundled at build time, which keeps the pages fast and the privacy promise true.

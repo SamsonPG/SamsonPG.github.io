@@ -16,29 +16,50 @@ TryTokka watches what developers and small teams spend on AI APIs. You connect a
 ## System context
 
 ```mermaid
-flowchart TB
-  U[Developer / team] -->|browser| W[trytokka.com · Next.js on Vercel]
-  U -->|VS Code| S[Scout extension]
-  S -->|read-only widget token| W
-  J[Scheduled jobs: Vercel cron + GitHub Actions] -->|CRON_SECRET| W
-  W --> DATA
-  subgraph DATA[Stores]
-    direction LR
-    SB[(Supabase: Postgres + Auth + RLS)]
-    R[(Upstash Redis: cache + rate limits)]
+flowchart TD
+  U((Developer / team))
+  S["Scout extension<br/><code>GET /api/widget-summary</code>"]
+  subgraph APP["Next.js on Vercel"]
+    MW["Request guard<br/><code>middleware.ts</code>"]
+    API["99 API routes<br/><code>app/api/**/route.ts</code>"]
+    GUARD["Guards<br/><code>security/requestGuard.ts</code>"]
+    SYNC["Sync engine<br/><code>services/sync.service.ts</code>"]
+    ENC["Key encryption<br/><code>security/encryption.ts</code>"]
+    PRICE["Pricing + price guard<br/><code>lib/model-pricing-catalog.ts</code>"]
   end
-  W --> OUT
-  subgraph OUT[Sends to]
-    direction LR
-    E[Resend email · web push · webhooks]
-    PSP[Stripe · Razorpay · Dodo]
+  subgraph JOBS["Scheduled jobs"]
+    CRON["12 cron routes<br/><code>app/api/cron/*</code>"]
+    GHA["Backups + canaries<br/><code>.github/workflows</code>"]
   end
-  W -->|decrypted key, server only| IN
-  subgraph IN[Reads from]
-    direction LR
-    P[8 provider billing APIs]
-    F[OpenRouter model feed]
+  subgraph STORES["Stores"]
+    DB[("Supabase Postgres<br/><code>44 tables · RLS on all</code>")]
+    R[("Upstash Redis<br/><code>cache + rate limits</code>")]
   end
+  subgraph OUT["Outside services"]
+    P["8 provider billing APIs<br/><code>infrastructure/providers</code>"]
+    PAY["Stripe · Razorpay · Dodo<br/><code>app/api/webhooks</code>"]
+    MAIL["Resend email · web push"]
+  end
+  U -->|browser| MW
+  U -->|VS Code| S
+  MW --> API
+  S -->|read-only token| API
+  API -->|checks first| GUARD
+  GUARD -->|rate limits| R
+  API -->|reads + writes| DB
+  CRON -->|CRON_SECRET| SYNC
+  GHA -->|nightly backup| DB
+  SYNC -->|decrypts one key| ENC
+  SYNC -->|fetches usage| P
+  SYNC -->|prices it| PRICE
+  SYNC -->|saves snapshots| DB
+  PAY -->|signed webhooks| API
+  API -->|alerts| MAIL
+  class MW,API,GUARD,SYNC,ENC,PRICE blue
+  class CRON,GHA indigo
+  class DB,R mint
+  class P,PAY,MAIL amber
+  class S rose
 ```
 
 ## Layers (enforced in CI)

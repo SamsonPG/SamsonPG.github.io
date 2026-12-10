@@ -5,26 +5,38 @@ Repo Mentor is an **offline codebase onboarding engine**. Point it at a reposito
 ## Three layers
 
 ```mermaid
-flowchart TB
-  R[Repository: GitHub URL, .zip, or local folder] --> S
-  subgraph S[Scanner]
-    direction LR
-    S1[Stack + languages] --- S2[Imports + symbols + call graph]
-    S2 --- S3[Framework routes] --- S4[Dependencies + offline CVEs]
+flowchart TD
+  R(("Repository<br/>GitHub URL · .zip · folder"))
+  subgraph SCAN["Scanner"]
+    SR["Scan entry<br/><code>scanner/scan-repo.mjs</code>"]
+    PL["Pipeline<br/><code>scanner/pipeline.mjs</code>"]
+    KM["Knowledge map + hubs<br/><code>scanner/knowledge-map.mjs</code>"]
+    LE["Lesson engine<br/><code>scanner/lesson-engine.mjs</code>"]
   end
-  S --> B
-  subgraph B[Brain: brain.json]
-    direction LR
-    B1[Knowledge map, PageRank hubs] --- B2[Blast radius + coverage]
-    B2 --- B3[Onboarding report, playlists, doc staleness, drift]
+  BR[("Brain<br/><code>brain.json</code>")]
+  subgraph USE["Where the brain is used"]
+    UI["Classroom app<br/><code>src/App.tsx</code>"]
+    MCP["MCP server · 16 tools<br/><code>mcp/repo-mentor-mcp.mjs</code>"]
+    IMP["PR blast radius · CI gate<br/><code>scanner/impact-cli.mjs</code>"]
   end
-  B --> C
-  subgraph C[Classroom: React app]
-    direction LR
-    C1[Levels + Learn tab] --- C2[Brain / Scan / Plan] --- C3[Ctrl-K search, quizzes]
-  end
-  B --> M[MCP server: 13 tools for coding agents]
-  B --> I[impact CLI: PR blast radius, CI gate]
+  W["Cloud Worker<br/><code>worker/index.mjs</code>"]
+  GH["GitHub API"]
+  R -->|scanned| SR
+  SR --> PL
+  PL -->|imports, call graph, routes, deps| KM
+  PL -->|levels, quizzes| LE
+  KM -->|writes| BR
+  LE -->|writes| BR
+  BR --> UI
+  BR --> MCP
+  BR --> IMP
+  UI -->|public repo URL| W
+  W -->|fetches files| GH
+  W -->|runs| PL
+  class SR,PL,KM,LE blue
+  class UI,MCP,IMP amber
+  class BR mint
+  class W,GH indigo
 ```
 
 ## Two ways in

@@ -36,3 +36,9 @@ On TryCalculatingNow the freshness watchdog first hashed the raw HTML of each au
 ## Stack
 
 Plain Node.js ES modules, zero runtime dependencies, Node test runner; published to npm as @acsaven/astro-ops.
+
+## Reference: commands and options
+
+Generated from the package itself: the CLI commands and every option's default (`DEFAULTS` in `src/config.mjs`).
+
+<!-- include: astro-ops.generated.md -->

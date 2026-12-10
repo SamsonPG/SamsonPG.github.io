@@ -1,6 +1,21 @@
 {
-  "meta": { "kicker": "Repo Mentor · as built", "date": "2026-12-10", "source": "repomentor.acsaven.com" },
+  "meta": {
+    "kicker": "Repo Mentor · as built",
+    "date": "2026-12-10",
+    "source": "repomentor.acsaven.com"
+  },
   "docs": [
-    { "file": "architecture.md", "out": "Repo-Mentor-Architecture-2026", "title": "Repo Mentor — architecture & system design", "subtitle": "An offline codebase onboarding engine: scanner, brain and classroom, with no model at runtime." }
+    {
+      "file": "architecture.md",
+      "out": "Repo-Mentor-Architecture-2026",
+      "title": "Repo Mentor — architecture & system design",
+      "subtitle": "An offline codebase onboarding engine: scanner, brain and classroom, with no model at runtime."
+    },
+    {
+      "file": "routes.md",
+      "out": "Repo-Mentor-Endpoints-Tools-2026",
+      "title": "Repo Mentor — endpoints & MCP tools (as built)",
+      "subtitle": "The cloud Worker routes and the tools an AI assistant can call."
+    }
   ]
 }

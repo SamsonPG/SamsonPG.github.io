@@ -18,21 +18,40 @@ SoundShoppie is a headphones and speakers shop: a server-rendered **Node.js + Ex
 ## How a request flows
 
 ```mermaid
-flowchart TB
-  B[Browser] -->|HTTPS| R[Render web service · Node 22 · Express]
-  subgraph MW[Middleware, in order]
-    H[Security headers · nocache] --> S[Session from MongoDB]
-    S --> ST[Static files: /public, /uploads]
-    ST -.->|file wiped by a restart| SI[Image from MongoDB]
-    S --> W[Wishlist for navbar badge and hearts]
+flowchart TD
+  B((Shopper / admin))
+  subgraph SERVER["Express app on Render"]
+    APP["App + middleware order<br/><code>app.js</code>"]
+    MW["Session, wishlist, guards<br/><code>middlewares/middlewares.js</code>"]
+    UP["Upload limits<br/><code>middlewares/uploadLimits.js</code>"]
+    RT["Routers<br/><code>routes/user.js · admin.js · landing.js</code>"]
+    C["Controllers<br/><code>controller/*.js</code>"]
+    IMG["Images kept in MongoDB<br/><code>utils/storedImages.js</code>"]
+    V["Pages<br/><code>views/**/*.ejs</code>"]
   end
-  R --> H
-  W --> RT[Routers: user · admin · landing]
-  RT --> G[Guards: login · own account or order · same-site · rate limit · upload limits]
-  G --> C[Controllers]
-  C --> M[Mongoose models] --> DB[(MongoDB Atlas)]
-  C --> P[Razorpay / PayPal test APIs]
-  C --> V[EJS views: HTML back to the browser]
+  subgraph DATA["Data"]
+    M["Mongoose models<br/><code>models/</code>"]
+    DB[("MongoDB Atlas")]
+  end
+  subgraph PAY["Payments (test mode)"]
+    RZ["Razorpay<br/><code>razorpayController.js</code>"]
+    PP["PayPal<br/><code>paypalController.js</code>"]
+  end
+  B -->|HTTPS| APP
+  APP -->|headers, session| MW
+  MW --> RT
+  RT -->|login, own order, same-site, rate limit| C
+  C -->|admin uploads| UP
+  UP -->|saves| IMG
+  C --> M
+  M --> DB
+  IMG --> DB
+  C --> RZ
+  C --> PP
+  C -->|renders| V
+  class APP,MW,UP,RT,C,IMG,V blue
+  class M,DB mint
+  class RZ,PP amber
 ```
 
 Middleware runs in that order: security headers first, then the session, then static files (so images and scripts never cost a database query), then a small middleware that reads the shopper's wishlist for the navbar badge and the filled hearts, then the three routers.
