@@ -50,7 +50,7 @@ This portfolio documents **clickable proof**: live product URLs, offline demos, 
 
 ### 20X
 - Healthcare staffing CRM, nurse scheduling, compliance — team product at Benagon; he delivered features with AI tools
-- Canonical: https://www.20x.io/
+- Canonical: https://careos.uk/20x (20X is now part of CareOS, Byte River Ltd; 20x.io redirects there)
 - Stack: React, TypeScript, remote from India for UK clients
 
 ### RecruitBee

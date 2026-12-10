@@ -31,7 +31,7 @@ Samson P G (Samson PG, GitHub: SamsonPG) is an AI-native product builder based i
 - [TryDevSnip](https://trydevsnip.com) — JSON, JWT, cron, timestamps in the browser
 - [TryCalculatingNow](https://trycalculatingnow.com) — GPA, grades, finance calculators in the browser
 - [Acsaven](https://acsaven.com) — studio hub for the Try family
-- [20X](https://www.20x.io/) — healthcare staffing CRM (team product at Benagon; he delivered features with AI tools)
+- [20X](https://careos.uk/20x) — healthcare staffing CRM, now part of CareOS (Byte River) (team product at Benagon; he delivered features with AI tools)
 - [RecruitBee](https://byteriver.tech/recruitbee) — candidate management & hiring workflows (Benagon / ByteRiver Group)
 - [SoundShoppie](https://soundshoppie.onrender.com/) — independent MERN ecommerce with a checkout, live on Render (payments in test mode)
 - [@acsaven/astro-ops](https://www.npmjs.com/package/@acsaven/astro-ops) — Astro production build gates (npm, MIT)
