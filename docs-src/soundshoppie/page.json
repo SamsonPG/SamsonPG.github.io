@@ -4,9 +4,20 @@
   "kicker": "Independent ecommerce · 2023 → revived 2026",
   "summary": "A headphones and speakers shop with a real checkout: Node.js, Express, MongoDB and EJS, with cart, wishlist, wallet, coupons, cash on delivery and Razorpay and PayPal in test mode, plus a full admin panel. Built in 2023 as my training capstone; revived in December 2026 with Claude Code: a security review, a rebuilt catalogue, a responsive UI pass and real-browser tests.",
   "links": [
-    { "label": "Open live shop", "href": "https://soundshoppie.onrender.com/", "kind": "fill", "wake": "https://soundshoppie.onrender.com/healthz" },
-    { "label": "Watch video", "href": "https://youtu.be/EKhRnjEeuRE" },
-    { "label": "GitHub", "href": "https://github.com/SamsonPG/soundShoppie-2023" }
+    {
+      "label": "Open live shop",
+      "href": "https://soundshoppie.onrender.com/",
+      "kind": "fill",
+      "wake": "https://soundshoppie.onrender.com/healthz"
+    },
+    {
+      "label": "Watch video",
+      "href": "https://youtu.be/EKhRnjEeuRE"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/SamsonPG/soundShoppie-2023"
+    }
   ],
   "note": "Free hosting: the shop sleeps when nobody is using it, so the first visit can take up to a minute to open.",
   "glance": [
@@ -16,7 +27,19 @@
     "Tested four ways: 30 unit, 28 end-to-end, 37 real-browser checks (shopper + every admin page) and 22 checks against the live site.",
     "Hosted free on Render + MongoDB Atlas; sessions, profile photos and admin uploads live in MongoDB because the free disk is wiped on restart."
   ],
-  "stack": ["Node.js 22", "Express 4", "MongoDB Atlas", "Mongoose 7", "EJS", "Bootstrap", "Razorpay (test)", "PayPal (sandbox)", "Twilio OTP", "SweetAlert2", "Render"],
+  "stack": [
+    "Node.js 22",
+    "Express 4",
+    "MongoDB Atlas",
+    "Mongoose 7",
+    "EJS",
+    "Bootstrap",
+    "Razorpay (test)",
+    "PayPal (sandbox)",
+    "Twilio OTP",
+    "SweetAlert2",
+    "Render"
+  ],
   "figma": {
     "caption": "The clickable prototype I designed in Figma before building the shop.",
     "embed": "https://embed.figma.com/design/t7TAXs8wnULPfPJSuov8zr/SoundShoppie-Prototype?node-id=0-1&embed-host=share",
@@ -26,5 +49,11 @@
   "docsIntro": "Written from the code as it runs today: the database and route tables are generated from the models and route files, so they match the app exactly. Click a page to preview; Download saves the PDF.",
   "legacyTitle": "The original plan (2023)",
   "legacyEra": "Original plan · 2023",
-  "legacyIntro": "The documents I wrote before building it: the database design, the first API specification and the module list. Kept unchanged, so you can compare the plan with what was built."
+  "legacyIntro": "The documents I wrote before building it: the database design, the first API specification and the module list. Kept unchanged, so you can compare the plan with what was built.",
+  "code": [
+    {
+      "label": "SoundShoppie",
+      "repo": "SamsonPG/soundShoppie-2023"
+    }
+  ]
 }

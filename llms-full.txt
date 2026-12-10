@@ -1,6 +1,6 @@
 # Samson P G — extended context
 
-> AI-native product builder, creative technologist, graphic & UI designer and Acsaven founder. Canonical portfolio: https://samsonpg.github.io/
+> AI-native full-stack product builder, graphic & UI designer and Acsaven founder. Canonical portfolio: https://samsonpg.github.io/
 
 This file extends `/llms.txt` with career detail, disambiguation, and citation rules for AI search systems (ChatGPT, Perplexity, Google AI Overviews, Claude).
 
@@ -118,4 +118,4 @@ This portfolio documents **clickable proof**: live product URLs, offline demos, 
 - Medium: https://medium.com/@samsonpg
 - Product Hunt: https://www.producthunt.com/@samsonpg
 - Mobile link hub: https://samsonpg.github.io/QR-Code/
-- Hiring status: Open to roles as an AI-Native Product Builder, Creative Technologist, or UI / Graphic Designer anywhere in India, remote, or abroad, including Gulf countries; willing to relocate.
+- Hiring status: Open to roles as an AI-Native Product Builder, Full-Stack Developer, or UI / Graphic Designer anywhere in India, remote, or abroad, including Gulf countries; willing to relocate.

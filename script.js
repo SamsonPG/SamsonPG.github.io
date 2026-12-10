@@ -192,3 +192,11 @@
     openCreativeIfTargeted();
   });
 })();
+
+/* Contact: "Copy email" puts the address on the clipboard and says so on the button. */
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  const label = b.textContent;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; }
+  catch { b.textContent = b.dataset.copy; } // clipboard blocked: show the address to copy by hand
+  setTimeout(() => { b.textContent = label; }, 2500);
+}));

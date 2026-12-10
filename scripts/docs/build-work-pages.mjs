@@ -68,6 +68,14 @@ for (const product of products) {
     <ul class="glance">${page.glance.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
     ${page.stack ? `<ul class="chips" aria-label="Tech stack">${page.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}</section>` : ''}
 
+  ${page.code ? `<section class="work__block" aria-labelledby="code-h"><h2 id="code-h">Explore the code</h2>
+    <p>${esc(page.codeIntro || 'Public repositories. github.dev opens the code in a VS Code editor in your browser; GitDiagram draws an interactive map of the repository.')}</p>
+    ${page.code.map((r) => `<div class="repo"><p class="repo__name">${esc(r.label)} <code>${esc(r.repo)}</code></p><div class="work__links">${[
+      ['GitHub', `https://github.com/${r.repo}`], ['Open in VS Code (github.dev)', `https://github.dev/${r.repo}`], ['Interactive diagram (GitDiagram)', `https://gitdiagram.com/${r.repo}`],
+    ].map(([label, href]) => `<a class="btn btn--line" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</div></div>`).join('\n    ')}
+    ${page.diagram ? `<figure class="code-map"><div class="code-map__canvas">${readFileSync(join(ROOT, 'static', 'docs', product, 'code-diagram.svg'), 'utf8')}</div>
+      <figcaption>${esc(page.diagram.caption)}</figcaption></figure>` : ''}</section>` : ''}
+
   ${page.figma ? `<section class="work__block" aria-labelledby="design-h"><h2 id="design-h">Design · Figma prototype</h2>
     <p>${esc(page.figma.caption || '')}</p>
     <div class="figma"><iframe title="${esc(page.name)} prototype in Figma" src="${esc(page.figma.embed)}" loading="lazy" allowfullscreen></iframe></div>

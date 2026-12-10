@@ -32,6 +32,11 @@
     <ul class="glance"><li>Files never leave the device: Canvas, Web Crypto, pdf-lib, pdf.js, HEIC conversion and background removal all run in the browser.</li><li>No third-party scripts, fonts or trackers at runtime; everything is bundled at build time and a tripwire fails the build if one appears.</li><li>Data-driven pages: one Astro file plus a list of values builds dozens of correct pages (compress-to-N-KB, exam photo sizes, resize presets).</li><li>Every push runs check, build, SEO, links, external-asset, ads, unit and Playwright smoke gates; a deploy isn't done until the live smoke test passes.</li><li>@acsaven/astro-ops: seven production gates extracted from four live sites into one zero-dependency npm package, each failure verified to fail.</li></ul>
     <ul class="chips" aria-label="Tech stack"><li>Astro</li><li>Tailwind 4</li><li>TypeScript</li><li>Cloudflare Workers</li><li>KV</li><li>GitHub Actions</li><li>Vitest</li><li>Playwright</li><li>pdf-lib</li><li>pdf.js</li><li>MediaPipe</li><li>npm</li></ul></section>
 
+  <section class="work__block" aria-labelledby="code-h"><h2 id="code-h">Explore the code</h2>
+    <p>The three sites are private; the build gates they share are public. github.dev opens the code in a VS Code editor in your browser; GitDiagram draws an interactive map of the repository.</p>
+    <div class="repo"><p class="repo__name">@acsaven/astro-ops <code>acsavenhq/astro-ops</code></p><div class="work__links"><a class="btn btn--line" href="https://github.com/acsavenhq/astro-ops" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn btn--line" href="https://github.dev/acsavenhq/astro-ops" target="_blank" rel="noopener noreferrer">Open in VS Code (github.dev)</a><a class="btn btn--line" href="https://gitdiagram.com/acsavenhq/astro-ops" target="_blank" rel="noopener noreferrer">Interactive diagram (GitDiagram)</a></div></div>
+    </section>
+
   
 
   <section class="work__block" aria-labelledby="docs-h"><h2 id="docs-h">Architecture &amp; documentation</h2>
@@ -43,7 +48,7 @@
           <p class="doc__era">As built · 2026</p>
           <h3>Architecture &amp; system design</h3>
           <p>TryQuickImg, TryDevSnip, TryCalculatingNow and acsaven.com: about 250 static pages where every tool runs in the visitor's browser.</p>
-          <p class="doc__meta">2 pages · PDF · 89 KB</p>
+          <p class="doc__meta">3 pages · PDF · 89 KB</p>
           <div class="doc__actions"><a class="btn btn--fill" href="../../static/docs/try-tools/Try-Tools-Architecture-2026.pdf" target="_blank" rel="noopener">Preview</a><a class="btn btn--line" href="../../static/docs/try-tools/Try-Tools-Architecture-2026.pdf" download>Download</a></div>
         </div>
       </article>

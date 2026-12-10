@@ -4,11 +4,27 @@
   "kicker": "Acsaven · Free browser tools + an npm package",
   "summary": "Three free web tools (TryQuickImg for images, TryDevSnip for developer utilities, TryCalculatingNow for calculators) and the acsaven.com hub: about 250 static Astro pages on Cloudflare Workers where every tool runs in the visitor's own browser, so files are never uploaded. The production gates they share are published on npm as @acsaven/astro-ops.",
   "links": [
-    { "label": "TryQuickImg", "href": "https://tryquickimg.com", "kind": "fill" },
-    { "label": "TryDevSnip", "href": "https://trydevsnip.com" },
-    { "label": "TryCalculatingNow", "href": "https://trycalculatingnow.com" },
-    { "label": "acsaven.com", "href": "https://acsaven.com" },
-    { "label": "astro-ops on npm", "href": "https://www.npmjs.com/package/@acsaven/astro-ops" }
+    {
+      "label": "TryQuickImg",
+      "href": "https://tryquickimg.com",
+      "kind": "fill"
+    },
+    {
+      "label": "TryDevSnip",
+      "href": "https://trydevsnip.com"
+    },
+    {
+      "label": "TryCalculatingNow",
+      "href": "https://trycalculatingnow.com"
+    },
+    {
+      "label": "acsaven.com",
+      "href": "https://acsaven.com"
+    },
+    {
+      "label": "astro-ops on npm",
+      "href": "https://www.npmjs.com/package/@acsaven/astro-ops"
+    }
   ],
   "glance": [
     "Files never leave the device: Canvas, Web Crypto, pdf-lib, pdf.js, HEIC conversion and background removal all run in the browser.",
@@ -17,7 +33,27 @@
     "Every push runs check, build, SEO, links, external-asset, ads, unit and Playwright smoke gates; a deploy isn't done until the live smoke test passes.",
     "@acsaven/astro-ops: seven production gates extracted from four live sites into one zero-dependency npm package, each failure verified to fail."
   ],
-  "stack": ["Astro", "Tailwind 4", "TypeScript", "Cloudflare Workers", "KV", "GitHub Actions", "Vitest", "Playwright", "pdf-lib", "pdf.js", "MediaPipe", "npm"],
+  "stack": [
+    "Astro",
+    "Tailwind 4",
+    "TypeScript",
+    "Cloudflare Workers",
+    "KV",
+    "GitHub Actions",
+    "Vitest",
+    "Playwright",
+    "pdf-lib",
+    "pdf.js",
+    "MediaPipe",
+    "npm"
+  ],
   "docsTitle": "Architecture & documentation",
-  "docsIntro": "Written from the sites' code guides and the astro-ops README. Click a page to preview; Download saves the PDF."
+  "docsIntro": "Written from the sites' code guides and the astro-ops README. Click a page to preview; Download saves the PDF.",
+  "code": [
+    {
+      "label": "@acsaven/astro-ops",
+      "repo": "acsavenhq/astro-ops"
+    }
+  ],
+  "codeIntro": "The three sites are private; the build gates they share are public. github.dev opens the code in a VS Code editor in your browser; GitDiagram draws an interactive map of the repository."
 }
