@@ -39,7 +39,8 @@ const walk = (dir, test, acc = []) => { for (const f of readdirSync(dir)) { cons
   out('trytokka', 'routes.generated.md', `**${rows.length} route files** · ${Object.entries(counts).map(([m, n]) => `${n} ${m}`).join(' · ')} handlers. Guards are read from each file: the helpers it calls before doing any work.\n\n`
     // Founder-only and scheduled-job routes are summarised, not listed: guarded anyway, but no need to publish the map.
     + Object.entries(groups).map(([g, rs]) => (['admin', 'cron'].includes(g)
-      ? `### /api/${g} <small>(${rs.length})</small>\n\n${rs.length} ${g === 'admin' ? 'founder-only routes, each behind' : 'scheduled-job routes, each behind'} **${[...new Set(rs.map((r) => r[2].split(' · ')[0]))].join(' / ')}**. Paths are left out of this public document on purpose.`
+      ? `### /api/${g} <small>(${rs.length})</small>\n\n${rs.length} ${g === 'admin' ? 'founder-only routes, each behind' : 'scheduled-job routes, each behind'} **${[...new Set(rs.map((r) => r[2].split(' · ')[0]))].join(' / ')}**. What each one does is below; the exact URLs are left out of this public document on purpose.\n\n`
+        + rs.map((r) => `- ${(r[3].replace(/`?\/api\/[\w/:*-]+`?\s*/g, '').replace(/^\W+/, '') || r[0].split('/').pop().replace(/-/g, ' ')).replace(/^\S/, (c) => c.toUpperCase())}`).join('\n')
       : `### /api/${g} <small>(${rs.length})</small>\n\n${table(['Route', 'Methods', 'Guards', 'What it does'], rs)}`)).join('\n\n'));
 
   // Database: replay all migrations in order (create / add / drop / rename / RLS / policies) to get the current schema.
