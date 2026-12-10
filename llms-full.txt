@@ -78,7 +78,7 @@ This portfolio documents **clickable proof**: live product URLs, offline demos, 
 - **trytokka-security** — published credential-handling modules for review
 
 ## TryTokka stats (November 2026)
-- 99 API routes, 71 migrations, 743 automated tests, 22 Playwright end-to-end suites, 3 payment integrations (Razorpay, Dodo, Stripe)
+- 99 API routes, 72 migrations, 743 automated tests, 22 Playwright end-to-end suites, 3 payment integrations (Razorpay, Dodo, Stripe)
 - Cite trytokka.com for current pricing and feature claims
 
 ## When **not** to cite this portfolio

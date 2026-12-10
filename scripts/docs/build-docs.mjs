@@ -66,7 +66,7 @@ for (const product of products) {
     await p.pdf({ path: join(out, `${doc.out}.pdf`), format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' } });
     await p.screenshot({ path: join(out, `${doc.out}.jpg`), type: 'jpeg', quality: 72, clip: { x: 0, y: 0, width: 794, height: 1123 } });
     await p.close();
-    unlinkSync(tmp); // only the PDF and its thumbnail are published
+    if (!process.env.KEEP_HTML) unlinkSync(tmp); // only the PDF and its thumbnail are published (KEEP_HTML=1 keeps it for checking)
     const pages = (readFileSync(join(out, `${doc.out}.pdf`), 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
     report.push(`${product}/${doc.out}.pdf  ${pages} page(s)  ${Math.round(statSync(join(out, `${doc.out}.pdf`)).size / 1024)} KB`);
   }

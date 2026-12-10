@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TryTokka — case study · Samson P G</title>
+<meta name="description" content="TryTokka shows developers and small teams what they spend on AI APIs, before the bill arrives. Connect a provider once; a daily sync pulls usage from eight provider adapters, prices it from a self-updating catalogue and alerts by email, webhook, push or right inside VS Code with Scout. Built with Claude Code: I own the product, the architecture rules, the review and the testing.">
+<link rel="canonical" href="https://samsonpg.github.io/work/trytokka/">
+<meta property="og:title" content="TryTokka — case study · Samson P G">
+<meta property="og:description" content="TryTokka shows developers and small teams what they spend on AI APIs, before the bill arrives. Connect a provider once; a daily sync pulls usage from eight provider adapters, prices it from a self-updating catalogue and alerts by email, webhook, push or right inside VS Code with Scout. Built with Claude Code: I own the product, the architecture rules, the review and the testing.">
+<meta property="og:url" content="https://samsonpg.github.io/work/trytokka/">
+<meta property="og:image" content="https://samsonpg.github.io/static/docs/trytokka/TryTokka-Architecture-2026.jpg">
+<meta name="theme-color" content="#f8f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../media/favicon.png" type="image/png" sizes="64x64">
+<script>(function(){try{var s=localStorage.getItem('samsonpg-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../work.css">
+</head>
+<body class="work-page">
+<main class="work" id="main">
+  <a class="work__back" href="../../#software">← Samson P G · all work</a>
+  <header class="work__head">
+    <p class="tag">Flagship SaaS · AI API spend monitoring</p>
+    <h1>TryTokka</h1>
+    <p class="work__summary">TryTokka shows developers and small teams what they spend on AI APIs, before the bill arrives. Connect a provider once; a daily sync pulls usage from eight provider adapters, prices it from a self-updating catalogue and alerts by email, webhook, push or right inside VS Code with Scout. Built with Claude Code: I own the product, the architecture rules, the review and the testing.</p>
+    <div class="work__links"><a class="btn btn--fill" href="https://trytokka.com" target="_blank" rel="noopener noreferrer">Open trytokka.com</a><a class="btn btn--line" href="https://youtu.be/udJD-25mF10" target="_blank" rel="noopener noreferrer">Demo video</a><a class="btn btn--line" href="https://marketplace.visualstudio.com/search?term=Scout%20AI%20Spend%20Tracker&amp;target=VSCode" target="_blank" rel="noopener noreferrer">Scout on the Marketplace</a></div>
+    
+  </header>
+
+  <section class="work__block" aria-labelledby="glance-h"><h2 id="glance-h">At a glance</h2>
+    <ul class="glance"><li>99 API routes, 90 pages and 72 database migrations; Next.js 15 App Router on Vercel with Supabase Postgres, Auth and row-level security.</li><li>Eight provider adapters (OpenAI, Anthropic, Gemini, OpenRouter, Azure OpenAI, AWS Bedrock, xAI, Cursor); keys encrypted with AES-256-GCM and never returned to the browser.</li><li>A price guard adopts, holds or refuses each model price change from a live feed and costs every day at that day's price; it came from a real 50× mispricing bug.</li><li>Layered architecture enforced in CI, 79 test files and 22 Playwright end-to-end suites, and new checks mutation-tested before they are trusted.</li><li>Runs itself on free tiers: daily sync, pricing and canary jobs, a weekly public-claims check and a watchdog that opens a GitHub issue when something needs a look.</li></ul>
+    <ul class="chips" aria-label="Tech stack"><li>Next.js 15</li><li>React 18</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Upstash Redis</li><li>Vercel</li><li>Stripe</li><li>Razorpay</li><li>Dodo Payments</li><li>Resend</li><li>Sentry</li><li>Playwright</li><li>VS Code API</li></ul></section>
+
+  
+
+  <section class="work__block" aria-labelledby="docs-h"><h2 id="docs-h">Architecture &amp; documentation</h2>
+    <p>Written from the code and its own architecture notes, with every number re-counted. Click a page to preview; Download saves the PDF.</p>
+    <div class="docs"><article class="doc">
+        <a class="doc__thumb" href="../../static/docs/trytokka/TryTokka-Architecture-2026.pdf" target="_blank" rel="noopener" aria-label="Preview TryTokka — architecture &amp; system design (PDF, opens in a new tab)">
+          <img src="../../static/docs/trytokka/TryTokka-Architecture-2026.jpg" alt="" width="794" height="1123" loading="lazy" decoding="async"></a>
+        <div class="doc__body">
+          <p class="doc__era">As built · 2026</p>
+          <h3>Architecture &amp; system design</h3>
+          <p>How AI API spend is synced, priced, shown and alerted on; the layers, the data, the security and the jobs that keep it running.</p>
+          <p class="doc__meta">4 pages · PDF · 116 KB</p>
+          <div class="doc__actions"><a class="btn btn--fill" href="../../static/docs/trytokka/TryTokka-Architecture-2026.pdf" target="_blank" rel="noopener">Preview</a><a class="btn btn--line" href="../../static/docs/trytokka/TryTokka-Architecture-2026.pdf" download>Download</a></div>
+        </div>
+      </article>
+      <article class="doc">
+        <a class="doc__thumb" href="../../static/docs/trytokka/Scout-VS-Code-Extension-2026.pdf" target="_blank" rel="noopener" aria-label="Preview TryTokka — Scout, the VS Code extension (PDF, opens in a new tab)">
+          <img src="../../static/docs/trytokka/Scout-VS-Code-Extension-2026.jpg" alt="" width="794" height="1123" loading="lazy" decoding="async"></a>
+        <div class="doc__body">
+          <p class="doc__era">As built · 2026</p>
+          <h3>Scout, the VS Code extension</h3>
+          <p>Live AI spend in the VS Code status bar from one read-only endpoint.</p>
+          <p class="doc__meta">1 page · PDF · 81 KB</p>
+          <div class="doc__actions"><a class="btn btn--fill" href="../../static/docs/trytokka/Scout-VS-Code-Extension-2026.pdf" target="_blank" rel="noopener">Preview</a><a class="btn btn--line" href="../../static/docs/trytokka/Scout-VS-Code-Extension-2026.pdf" download>Download</a></div>
+        </div>
+      </article></div></section>
+
+  
+
+  <footer class="work__foot"><a href="../../">samsonpg.github.io</a> · <a href="../../Samson-P-G-CV.pdf">CV</a> · <a href="https://www.linkedin.com/in/samsonpg/" rel="noopener noreferrer" target="_blank">LinkedIn</a></footer>
+</main>
+
+</body>
+</html>

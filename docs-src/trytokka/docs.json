@@ -1,0 +1,7 @@
+{
+  "meta": { "kicker": "TryTokka · as built, December 2026", "date": "2026-12-10", "source": "trytokka.com" },
+  "docs": [
+    { "file": "architecture.md", "out": "TryTokka-Architecture-2026", "title": "TryTokka — architecture & system design", "subtitle": "How AI API spend is synced, priced, shown and alerted on; the layers, the data, the security and the jobs that keep it running." },
+    { "file": "scout.md", "out": "Scout-VS-Code-Extension-2026", "title": "TryTokka — Scout, the VS Code extension", "subtitle": "Live AI spend in the VS Code status bar from one read-only endpoint." }
+  ]
+}

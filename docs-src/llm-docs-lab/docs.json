@@ -1,0 +1,6 @@
+{
+  "meta": { "kicker": "llm-docs-lab · as built", "date": "2026-12-10", "source": "github.com/acsavenhq/llm-docs-lab" },
+  "docs": [
+    { "file": "architecture.md", "out": "llm-docs-lab-Architecture-2026", "title": "llm-docs-lab — architecture, evals & security", "subtitle": "A measured RAG system on Cloudflare Workers: six parts on one core, with the results that held and the ones that didn't." }
+  ]
+}

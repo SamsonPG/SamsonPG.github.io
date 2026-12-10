@@ -1,0 +1,23 @@
+{
+  "name": "Try tools & astro-ops",
+  "anchor": "acsaven-products",
+  "kicker": "Acsaven · Free browser tools + an npm package",
+  "summary": "Three free web tools (TryQuickImg for images, TryDevSnip for developer utilities, TryCalculatingNow for calculators) and the acsaven.com hub: about 250 static Astro pages on Cloudflare Workers where every tool runs in the visitor's own browser, so files are never uploaded. The production gates they share are published on npm as @acsaven/astro-ops.",
+  "links": [
+    { "label": "TryQuickImg", "href": "https://tryquickimg.com", "kind": "fill" },
+    { "label": "TryDevSnip", "href": "https://trydevsnip.com" },
+    { "label": "TryCalculatingNow", "href": "https://trycalculatingnow.com" },
+    { "label": "acsaven.com", "href": "https://acsaven.com" },
+    { "label": "astro-ops on npm", "href": "https://www.npmjs.com/package/@acsaven/astro-ops" }
+  ],
+  "glance": [
+    "Files never leave the device: Canvas, Web Crypto, pdf-lib, pdf.js, HEIC conversion and background removal all run in the browser.",
+    "No third-party scripts, fonts or trackers at runtime; everything is bundled at build time and a tripwire fails the build if one appears.",
+    "Data-driven pages: one Astro file plus a list of values builds dozens of correct pages (compress-to-N-KB, exam photo sizes, resize presets).",
+    "Every push runs check, build, SEO, links, external-asset, ads, unit and Playwright smoke gates; a deploy isn't done until the live smoke test passes.",
+    "@acsaven/astro-ops: seven production gates extracted from four live sites into one zero-dependency npm package, each failure verified to fail."
+  ],
+  "stack": ["Astro", "Tailwind 4", "TypeScript", "Cloudflare Workers", "KV", "GitHub Actions", "Vitest", "Playwright", "pdf-lib", "pdf.js", "MediaPipe", "npm"],
+  "docsTitle": "Architecture & documentation",
+  "docsIntro": "Written from the sites' code guides and the astro-ops README. Click a page to preview; Download saves the PDF."
+}

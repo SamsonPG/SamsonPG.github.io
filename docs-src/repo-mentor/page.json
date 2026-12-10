@@ -1,0 +1,19 @@
+{
+  "name": "Repo Mentor",
+  "anchor": "repo-mentor",
+  "kicker": "Lab · Codebase onboarding",
+  "summary": "Point Repo Mentor at a repository and it builds a knowledge brain (stack, routes, imports, call graph, blast radius, coverage, dependency risk), then teaches it back with levels, playlists, quizzes and a day-1 report. No LLM at runtime: deterministic, private and air-gap friendly, with an MCP server for coding agents.",
+  "links": [
+    { "label": "Open Repo Mentor", "href": "https://repomentor.acsaven.com", "kind": "fill" }
+  ],
+  "glance": [
+    "Full analysis for 9 language families, with routes detected from each language's real frameworks and file-based routing expanded into real paths.",
+    "Follows router mounts, includes, prefixes and resource routes; what only exists at runtime is flagged, and the route list is shown as a floor, not a total.",
+    "Offline CVE matching from an OSV snapshot across 8 package ecosystems, and it says plainly when data is missing, stale or partial.",
+    "impact CLI for PR blast radius and CI gates; a shared brain.json for teams; 13 MCP tools for coding agents.",
+    "React + Vite, a Cloudflare Worker for the hosted lane, a Node scanner; 59 test files across Vitest and Playwright."
+  ],
+  "stack": ["React", "Vite", "TypeScript", "Node.js", "Cloudflare Workers", "MCP", "OSV", "jsPDF", "Vitest", "Playwright"],
+  "docsTitle": "Architecture & documentation",
+  "docsIntro": "Written from the repository's README and code. Click the page to preview; Download saves the PDF."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "TryTokka",
+  "anchor": "software",
+  "kicker": "Flagship SaaS · AI API spend monitoring",
+  "summary": "TryTokka shows developers and small teams what they spend on AI APIs, before the bill arrives. Connect a provider once; a daily sync pulls usage from eight provider adapters, prices it from a self-updating catalogue and alerts by email, webhook, push or right inside VS Code with Scout. Built with Claude Code: I own the product, the architecture rules, the review and the testing.",
+  "links": [
+    { "label": "Open trytokka.com", "href": "https://trytokka.com", "kind": "fill" },
+    { "label": "Demo video", "href": "https://youtu.be/udJD-25mF10" },
+    { "label": "Scout on the Marketplace", "href": "https://marketplace.visualstudio.com/search?term=Scout%20AI%20Spend%20Tracker&target=VSCode" }
+  ],
+  "glance": [
+    "99 API routes, 90 pages and 72 database migrations; Next.js 15 App Router on Vercel with Supabase Postgres, Auth and row-level security.",
+    "Eight provider adapters (OpenAI, Anthropic, Gemini, OpenRouter, Azure OpenAI, AWS Bedrock, xAI, Cursor); keys encrypted with AES-256-GCM and never returned to the browser.",
+    "A price guard adopts, holds or refuses each model price change from a live feed and costs every day at that day's price; it came from a real 50× mispricing bug.",
+    "Layered architecture enforced in CI, 79 test files and 22 Playwright end-to-end suites, and new checks mutation-tested before they are trusted.",
+    "Runs itself on free tiers: daily sync, pricing and canary jobs, a weekly public-claims check and a watchdog that opens a GitHub issue when something needs a look."
+  ],
+  "stack": ["Next.js 15", "React 18", "TypeScript", "Supabase", "PostgreSQL", "Upstash Redis", "Vercel", "Stripe", "Razorpay", "Dodo Payments", "Resend", "Sentry", "Playwright", "VS Code API"],
+  "docsTitle": "Architecture & documentation",
+  "docsIntro": "Written from the code and its own architecture notes, with every number re-counted. Click a page to preview; Download saves the PDF."
+}

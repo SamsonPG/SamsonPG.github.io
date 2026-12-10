@@ -1,0 +1,6 @@
+{
+  "meta": { "kicker": "Repo Mentor · as built", "date": "2026-12-10", "source": "repomentor.acsaven.com" },
+  "docs": [
+    { "file": "architecture.md", "out": "Repo-Mentor-Architecture-2026", "title": "Repo Mentor — architecture & system design", "subtitle": "An offline codebase onboarding engine: scanner, brain and classroom, with no model at runtime." }
+  ]
+}
