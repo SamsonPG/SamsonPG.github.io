@@ -1,0 +1,33 @@
+/* Case-study pages (work/<product>/), on top of the homepage's styles.css and its theme variables. */
+.work-page { background: var(--paper); color: var(--ink); }
+.work { max-width: 72rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem; }
+.work__back { display: inline-block; margin-bottom: 1.25rem; color: var(--muted); text-decoration: none; font-weight: 600; }
+.work__back:hover, .work__back:focus-visible { color: var(--green); }
+.work__head h1 { font-family: Inter, 'Segoe UI', system-ui, sans-serif; font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; margin: .35rem 0 .75rem; color: var(--green-deep); }
+.work__summary { max-width: 46rem; font-size: 1.1rem; color: var(--ink); margin: 0 0 1.25rem; }
+.work__links { display: flex; flex-wrap: wrap; gap: .6rem; }
+.work__note { color: var(--muted); font-size: .9rem; margin-top: .75rem; }
+.work__block { margin-top: 2.75rem; }
+.work__block > h2 { font-size: 1.45rem; margin: 0 0 .5rem; color: var(--green-deep); }
+.work__block > p { color: var(--muted); max-width: 48rem; margin: 0 0 1rem; }
+.glance { margin: 0 0 1rem; padding-left: 1.2rem; max-width: 52rem; }
+.glance li { margin: .4rem 0; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 0; }
+.chips li { padding: .3rem .7rem; border-radius: 999px; background: var(--green-soft); color: var(--green-deep); font-size: .85rem; font-weight: 600; }
+.figma { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); margin-bottom: .9rem; }
+.figma iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 1.1rem; }
+.doc { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.doc__thumb { display: block; aspect-ratio: 210 / 230; overflow: hidden; background: #fff; border-bottom: 1px solid var(--line); }
+.doc__thumb img { width: 100%; height: auto; display: block; transition: transform .25s ease; }
+.doc__thumb:hover img, .doc__thumb:focus-visible img { transform: scale(1.03); }
+.doc__body { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.doc__body h3 { margin: 0; font-size: 1.02rem; color: var(--ink); }
+.doc__body p { margin: 0; color: var(--muted); font-size: .9rem; }
+.doc__era { text-transform: uppercase; letter-spacing: .05em; font-size: .72rem !important; font-weight: 700; color: var(--green) !important; }
+.doc__meta { font-size: .8rem !important; }
+.doc__actions { display: flex; gap: .5rem; margin-top: auto; padding-top: .6rem; }
+.doc__actions .btn { flex: 1; justify-content: center; text-align: center; }
+.work__foot { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.work__foot a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .doc__thumb img { transition: none; } }

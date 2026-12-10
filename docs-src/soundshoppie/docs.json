@@ -1,0 +1,14 @@
+{
+  "meta": { "kicker": "SoundShoppie · as built, December 2026", "date": "2026-12-10", "source": "github.com/SamsonPG/soundShoppie-2023" },
+  "docs": [
+    { "file": "architecture.md", "out": "SoundShoppie-Architecture-2026", "title": "SoundShoppie — architecture & system design", "subtitle": "How the shop is put together, how an order flows, and how it is kept safe and tested." },
+    { "file": "database.md", "out": "SoundShoppie-Database-2026", "title": "SoundShoppie — database (as built)", "subtitle": "Every MongoDB collection and field, read straight from the Mongoose models." },
+    { "file": "routes.md", "out": "SoundShoppie-Routes-2026", "title": "SoundShoppie — routes & API (as built)", "subtitle": "All 102 routes with the guards in front of them, read straight from routes/*.js." }
+  ],
+  "legacyDir": "G:/MY Company/soundshoppie",
+  "legacy": [
+    { "from": "SoundShoppie - DATABASE 2.pdf", "out": "SoundShoppie-2023-Database-Design", "title": "Database design (2023 plan)", "note": "ER diagram drawn in Moon Modeler before the build." },
+    { "from": "SoundShoppie - API Specification Document Sample.pdf", "out": "SoundShoppie-2023-API-Specification", "title": "API specification v1.0 (May 2023)", "note": "The first draft of the endpoints, written before the code." },
+    { "from": "SoundShoppie - Module List.pdf", "out": "SoundShoppie-2023-Module-List", "title": "Module list (2023 plan)", "note": "The eight modules the shop was planned around." }
+  ]
+}
