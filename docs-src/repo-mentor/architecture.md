@@ -32,7 +32,7 @@ flowchart TD
   BR --> IMP
   UI -->|public repo URL| W
   W -->|fetches files| GH
-  W -->|runs| PL
+  W -->|builds a quick cloud brain| BR
   class SR,PL,KM,LE blue
   class UI,MCP,IMP amber
   class BR mint

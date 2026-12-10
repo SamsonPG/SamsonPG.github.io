@@ -102,6 +102,14 @@ ${CHROME}
     ].map(([label, href]) => `<a class="btn btn--line" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</div></div>`).join('\n    ')}
     ${page.code.map((r) => codeMap(product, r)).join('\n    ')}</section>` : ''}
 
+  ${page.map ? (() => { // private repo: our own GitDiagram-style map (render-codemap.mjs), since GitDiagram can't read it
+    const file = join(ROOT, 'static', 'docs', product, `codemap-${product}.webp`); const [w, h] = webpSize(file);
+    return `<section class="work__block" aria-labelledby="map-h"><h2 id="map-h">Code map</h2>
+    <p>${esc(page.map.intro)}</p>
+    <figure class="code-map"><a class="code-map__canvas" href="../../static/docs/${product}/codemap-${product}.webp" target="_blank" rel="noopener" aria-label="Open the ${esc(page.name)} code map full size">
+      <img src="../../static/docs/${product}/codemap-${product}.webp" alt="Code map of ${esc(page.name)}: main folders and files and how they call each other" width="${w}" height="${h}" loading="lazy" decoding="async"></a>
+      <figcaption>${esc(page.map.caption)}</figcaption></figure></section>`; })() : ''}
+
   ${page.figma ? `<section class="work__block" aria-labelledby="design-h"><h2 id="design-h">Design · Figma prototype</h2>
     <p>${esc(page.figma.caption || '')}</p>
     <div class="figma"><iframe title="${esc(page.name)} prototype in Figma" src="${esc(page.figma.embed)}" loading="lazy" allowfullscreen></iframe></div>

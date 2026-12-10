@@ -1,0 +1,60 @@
+flowchart TD
+  DEV((Developer))
+  AG((AI coding agent))
+  subgraph WEB["Classroom app · React + Vite"]
+    APP["App shell + tabs<br/><code>src/App.tsx</code>"]
+    PANELS["Brain, call graph, blast radius<br/><code>src/components/*Panel.tsx</code>"]
+    STORE["Brain kept in the browser<br/><code>src/lib/brainStorage.ts</code>"]
+    ANS["Answers from brain facts<br/><code>src/lib/brainAnswer.ts</code>"]
+  end
+  subgraph CLOUD["Cloud Worker · Cloudflare"]
+    W["Request handler<br/><code>worker/index.mjs</code>"]
+    GHC["GitHub fetch + .zip unpack<br/><code>worker/github.mjs · unzip.mjs</code>"]
+    CB["Quick cloud brain<br/><code>worker/cloud-brain.mjs</code>"]
+    RL["Rate limit + headers<br/><code>worker/rate-limit.mjs</code>"]
+  end
+  subgraph LOCAL["Local scanner · Node"]
+    SRV["Mentor server<br/><code>scanner/mentor-server.mjs</code>"]
+    SR["Repo scan<br/><code>scanner/scan-repo.mjs</code>"]
+    PL["Pipeline<br/><code>scanner/pipeline.mjs</code>"]
+    DA["Deep analysis<br/><code>scanner/deep-analyze.mjs</code>"]
+    KM["Knowledge map + hubs<br/><code>scanner/knowledge-map.mjs</code>"]
+    LE["Lessons + quizzes<br/><code>scanner/lesson-engine.mjs</code>"]
+    AD["17 analysis adapters<br/><code>scanner/adapters/*</code>"]
+    GEN["Report, playlists, questions<br/><code>scanner/generators/*</code>"]
+  end
+  subgraph TOOLS["For agents and CI"]
+    MCP["MCP server · 16 tools<br/><code>mcp/repo-mentor-mcp.mjs</code>"]
+    IMP["PR blast radius · CI gate<br/><code>scanner/impact-cli.mjs</code>"]
+  end
+  BRAIN[("Brain<br/><code>brain.json</code>")]
+  GH["GitHub API"]
+  DEV -->|public repo URL| APP
+  DEV -->|local folder| SRV
+  APP -->|analyze| W
+  W --> RL
+  W --> GHC
+  GHC -->|files| GH
+  W -->|builds| CB
+  CB -->|brain| STORE
+  SRV --> PL
+  PL --> SR
+  PL --> DA
+  DA --> AD
+  PL --> KM
+  PL --> LE
+  PL --> GEN
+  PL -->|writes| BRAIN
+  BRAIN --> STORE
+  STORE --> PANELS
+  STORE --> ANS
+  AG -->|asks| MCP
+  MCP -->|reads| BRAIN
+  IMP --> PL
+  IMP -->|change impact| AD
+  class APP,PANELS,STORE,ANS indigo
+  class W,GHC,CB,RL rose
+  class SRV,SR,PL,DA,KM,LE,AD,GEN blue
+  class MCP,IMP amber
+  class BRAIN mint
+  class GH sand

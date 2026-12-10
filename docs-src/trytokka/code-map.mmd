@@ -1,0 +1,83 @@
+flowchart TD
+  U((Developer / team))
+  F((Founder))
+  S["Scout VS Code extension"]
+  subgraph APP["App routes · Next.js App Router"]
+    MK["Marketing + guides<br/><code>app/(marketing)</code>"]
+    AU["Sign-in, 2FA, recovery<br/><code>app/(auth) · lib/auth</code>"]
+    DASH["Dashboard<br/><code>app/(dashboard)</code>"]
+    ADM["Admin console<br/><code>app/admin</code>"]
+  end
+  subgraph GUARD["Request guard"]
+    MW["Session, CSP, redirects<br/><code>middleware.ts</code>"]
+    RG["Origin check + rate limits<br/><code>security/requestGuard.ts</code>"]
+  end
+  subgraph API["API · 99 route handlers"]
+    AC["Connections + sync<br/><code>app/api/connections · sync</code>"]
+    BI["Billing + payments<br/><code>app/api/payments · webhooks</code>"]
+    AL["Alerts, team, settings<br/><code>app/api/alerts · team</code>"]
+    WS["Widget summary<br/><code>app/api/widget-summary</code>"]
+    CR["12 scheduled jobs<br/><code>app/api/cron/*</code>"]
+  end
+  subgraph CORE["Services"]
+    SY["Sync engine<br/><code>services/sync.service.ts</code>"]
+    CN["Connections<br/><code>services/connection.service.ts</code>"]
+    SU["Plans + entitlement<br/><code>services/subscription.service.ts</code>"]
+    FC["Forecast<br/><code>services/forecast.service.ts</code>"]
+    PC["Provider canary<br/><code>services/providerCanary.service.ts</code>"]
+    PR["Pricing + price guard<br/><code>lib/model-pricing-catalog.ts</code>"]
+  end
+  subgraph SEC["Security"]
+    ENC["AES-256-GCM key encryption<br/><code>security/encryption.ts</code>"]
+    KA["Key access audit<br/><code>security/keyAudit.ts</code>"]
+    WA["Widget token check<br/><code>security/widgetAuth.ts</code>"]
+  end
+  subgraph DATA["Data access"]
+    REPO["26 repositories<br/><code>db/*Repository.ts</code>"]
+    SC["Supabase clients<br/><code>db/server-client.ts</code>"]
+  end
+  subgraph ADAPT["Adapters"]
+    PROV["8 provider adapters<br/><code>infrastructure/providers</code>"]
+    PAY["Stripe · Razorpay · Dodo<br/><code>infrastructure/payments</code>"]
+    MAIL["Email + web push<br/><code>infrastructure/email</code>"]
+  end
+  PG[("Supabase Postgres<br/><code>44 tables · RLS on all</code>")]
+  RD[("Upstash Redis<br/><code>cache + rate limits</code>")]
+  PAPI["AI provider billing APIs"]
+  GH["GitHub Actions<br/><code>.github/workflows · 11</code>"]
+  U -->|browser| MW
+  F -->|2FA unlock| ADM
+  MW --> MK
+  MW --> AU
+  MW --> DASH
+  DASH -->|fetch| AC
+  DASH -->|fetch| AL
+  DASH -->|checkout| BI
+  S -->|read-only token| WS
+  WS --> WA
+  AC -->|checks first| RG
+  RG --> RD
+  AC --> CN
+  CN -->|encrypts new key| ENC
+  CR -->|CRON_SECRET| SY
+  CR --> PC
+  SY -->|decrypts one key| ENC
+  ENC -->|logs access| KA
+  SY --> PROV
+  PROV -->|usage + cost| PAPI
+  SY -->|prices usage| PR
+  SY --> FC
+  BI --> PAY
+  BI --> SU
+  AL --> MAIL
+  SU --> REPO
+  SY --> REPO
+  REPO --> SC
+  SC --> PG
+  GH -->|nightly backup| PG
+  class MK,AU,DASH,ADM indigo
+  class MW,RG,ENC,KA,WA rose
+  class AC,BI,AL,WS,CR blue
+  class SY,CN,SU,FC,PC,PR amber
+  class REPO,SC,PG,RD mint
+  class PROV,PAY,MAIL,PAPI,GH sand

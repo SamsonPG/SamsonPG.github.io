@@ -37,7 +37,10 @@ const walk = (dir, test, acc = []) => { for (const f of readdirSync(dir)) { cons
   for (const r of rows) (groups[r[0].split('/')[2]] ||= []).push(r);
   const counts = rows.reduce((a, r) => { r[1].split(', ').forEach((m) => { a[m] = (a[m] || 0) + 1; }); return a; }, {});
   out('trytokka', 'routes.generated.md', `**${rows.length} route files** · ${Object.entries(counts).map(([m, n]) => `${n} ${m}`).join(' · ')} handlers. Guards are read from each file: the helpers it calls before doing any work.\n\n`
-    + Object.entries(groups).map(([g, rs]) => `### /api/${g} <small>(${rs.length})</small>\n\n${table(['Route', 'Methods', 'Guards', 'What it does'], rs)}`).join('\n\n'));
+    // Founder-only and scheduled-job routes are summarised, not listed: guarded anyway, but no need to publish the map.
+    + Object.entries(groups).map(([g, rs]) => (['admin', 'cron'].includes(g)
+      ? `### /api/${g} <small>(${rs.length})</small>\n\n${rs.length} ${g === 'admin' ? 'founder-only routes, each behind' : 'scheduled-job routes, each behind'} **${[...new Set(rs.map((r) => r[2].split(' · ')[0]))].join(' / ')}**. Paths are left out of this public document on purpose.`
+      : `### /api/${g} <small>(${rs.length})</small>\n\n${table(['Route', 'Methods', 'Guards', 'What it does'], rs)}`)).join('\n\n'));
 
   // Database: replay all migrations in order (create / add / drop / rename / RLS / policies) to get the current schema.
   const migDir = join(repo, 'supabase/migrations');
