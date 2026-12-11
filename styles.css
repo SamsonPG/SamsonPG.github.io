@@ -2531,3 +2531,35 @@ html[data-theme="dark"] .faq-item__q::after {
 
 /* "Case study & docs" link under the Try tools grid (work/try-tools/) */
 .work-more { margin: 1.25rem 0 0; }
+
+/* ---- viewer.js: pictures (zoom, pan, pinch) and PDFs (pdf.js) -------------------------- */
+.pv { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0910f2; color: #f4eefa; }
+.pv[open] { display: flex; flex-direction: column; }
+.pv::backdrop { background: #0008; }
+html.pv-lock { overflow: hidden; }
+.pv__bar { flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px 0 16px; background: #15111bcc; border-bottom: 1px solid #ffffff1f; }
+.pv__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 15px; }
+.pv__tools { display: flex; align-items: center; gap: 4px; }
+.pv__tools button, .pv__tools a { display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; border: 1px solid #ffffff2e; border-radius: 10px; background: #ffffff10; color: inherit; font: 600 16px/1 inherit; text-decoration: none; cursor: pointer; }
+.pv__tools button:hover, .pv__tools a:hover { background: #ffffff24; }
+.pv__tools button:focus-visible, .pv__tools a:focus-visible, .pv-zoomable:focus-visible { outline: 3px solid #c9a8e6; outline-offset: 2px; }
+.pv__tools [hidden] { display: none; }
+.pv__pct { min-width: 52px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pv__stage { position: relative; flex: 1; min-height: 0; overflow: hidden; outline: none; }
+.pv[data-mode="img"] .pv__stage { touch-action: none; cursor: grab; }
+.pv[data-mode="img"] .pv__stage:active { cursor: grabbing; }
+.pv[data-mode="pdf"] .pv__stage { overflow: auto; -webkit-overflow-scrolling: touch; }
+/* the site's img { display: block } would otherwise beat the hidden attribute */
+.pv__img[hidden], .pv__pdf[hidden] { display: none; }
+.pv__img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+.pv__pdf { display: grid; justify-items: center; gap: 14px; padding: 14px 12px 40px; }
+.pv__pdf canvas { background: #fff; box-shadow: 0 6px 24px #0007; border-radius: 4px; }
+.pv__msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; pointer-events: none; font-size: 15px; color: #d9cde6; }
+.pv__msg:empty { display: none; }
+.pv-zoomable { cursor: zoom-in; }
+@media (max-width: 640px) {
+  .pv__bar { flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
+  .pv__title { flex-basis: 100%; font-size: 14px; }
+  .pv__tools { flex-wrap: wrap; }
+  .pv__tools button, .pv__tools a { min-width: 38px; height: 38px; padding: 0 8px; }
+}

@@ -143,6 +143,7 @@ ${CHROME}
 </div>
 <script src="../../theme.js" defer></script>
 <script src="../../script.js" defer></script>
+<script src="../../viewer.js" defer></script>
 ${(page.links || []).some((l) => l.wake) ? '<script src="../../live-status.js" defer></script>' : ''}
 </body>
 </html>
