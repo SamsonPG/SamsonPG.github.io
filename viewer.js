@@ -7,13 +7,15 @@
  * self-hosted in /vendor and only loaded when someone opens a PDF. If pdf.js fails to load, the
  * PDF opens in a new tab as before. Ctrl/⌘/middle-click keep the browser's normal behaviour.
  * Videos: links to a YouTube video (youtube.com/watch?v= or youtu.be/) play here in a
- * youtube-nocookie player that is only created on click; closing the viewer stops it.
+ * youtube-nocookie player that is only created on click; closing the viewer stops it. Links to this
+ * site's own .mp4/.webm files (the social reels) play in a plain <video> player the same way.
  */
 (() => {
   const BASE = new URL('.', document.currentScript.src).href;
   const PDFJS = BASE + 'vendor/pdfjs-4.10.38/';
   const IMG_RE = /\.(webp|png|jpe?g)(\?|#|$)/i;
   const PDF_RE = /\.pdf(\?|#|$)/i;
+  const VID_RE = /\.(mp4|webm)(\?|#|$)/i;
   const YT_RE = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/)([\w-]{11})/;
 
   const dlg = document.createElement('dialog');
@@ -168,6 +170,14 @@
     f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play (error 153) without a referrer
     videoBox.replaceChildren(f);
   }
+  function showFile(href, title) {
+    $('.pv__title').textContent = title;
+    $('.pv__open').href = href;
+    const v = document.createElement('video');
+    v.src = href; v.controls = v.autoplay = v.playsInline = true;
+    v.setAttribute('aria-label', title);
+    videoBox.replaceChildren(v);
+  }
 
   // ---- open / close -------------------------------------------------------------------
   function open(kind) {
@@ -232,6 +242,9 @@
       const title = a.querySelector('h3, h4')?.textContent || a.querySelector('img')?.alt?.replace(/\s*video( thumbnail| poster)?$/i, '')
         || a.closest('article')?.querySelector('h3')?.textContent || a.textContent.trim() || 'Video';
       open('video'); showVideo(yt[1], title.trim(), href);
+    } else if (VID_RE.test(href) && new URL(href).origin === location.origin) {
+      e.preventDefault();
+      open('video'); showFile(href, a.getAttribute('aria-label')?.replace(/^Play\s+/, '') || 'Video');
     } else if (IMG_RE.test(href)) {
       e.preventDefault();
       const inner = a.querySelector('img');

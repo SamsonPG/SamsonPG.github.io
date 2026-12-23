@@ -18,6 +18,13 @@
       "href": "https://marketplace.visualstudio.com/search?term=Scout%20AI%20Spend%20Tracker&target=VSCode"
     }
   ],
+  "video": {
+    "id": "i-FCsA4p9wc",
+    "heading": "Product design case study",
+    "title": "TryTokka: product design case study",
+    "text": "How the dashboard turns four AI bills into one total: budget and forecast, daily graph, provider and model breakdowns, email alerts.",
+    "meta": "▶ 4:00 · Product design · UI/UX"
+  },
   "glance": [
     "99 API routes, 90 pages and 72 database migrations; Next.js 15 App Router on Vercel with Supabase Postgres, Auth and row-level security.",
     "Eight provider adapters (OpenAI, Anthropic, Gemini, OpenRouter, Azure OpenAI, AWS Bedrock, xAI, Cursor); keys encrypted with AES-256-GCM and never returned to the browser.",

@@ -54,3 +54,4 @@
 .qa dt { margin-top: 1rem; font-weight: 650; color: var(--ink); }
 .qa dd { margin: .3rem 0 0; }
 
+.work__video { max-width: 40rem; }

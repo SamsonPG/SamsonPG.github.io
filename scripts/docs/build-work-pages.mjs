@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const products = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(SRC).filter((d) => existsSync(join(SRC, d, 'page.json')));
 // The homepage's background, top bar, menu dialog, phone dock and profile sidebar, lifted from index.html at
 // build time (links rewritten for two folders down), so a case study reads as part of the same site.
-const INDEX = readFileSync(join(ROOT, 'index.html'), 'utf8');
+const INDEX = readFileSync(join(ROOT, 'index.html'), 'utf8').replace(/\r\n/g, '\n'); // a Windows checkout has CRLF
 const between = (a, b) => { const i = INDEX.indexOf(a), j = INDEX.indexOf(b, i); if (i < 0 || j < 0) throw new Error('index.html changed: ' + a); return INDEX.slice(i, j); };
 const up = (html) => html.replace(/(href|src)="\.\//g, '$1="../../').replace(/href="#/g, 'href="../../#').replace(/([\s,"])\.\/media\//g, '$1../../media/');
 const CHROME = up(between('<div class="pg-haven', '<div class="shell">'));
@@ -100,7 +100,12 @@ ${CHROME}
     ${page.note ? `<p class="work__note">${esc(page.note)}</p>` : ''}
   </header>
 
-  ${page.glance ? `<section class="work__block" aria-labelledby="glance-h"><h2 id="glance-h">At a glance</h2>
+  ${page.video ? `<section class="work__block" aria-labelledby="video-h"><h2 id="video-h">${esc(page.video.heading || 'Video')}</h2>
+    <a class="soft-card work__video" href="https://www.youtube.com/watch?v=${esc(page.video.id)}" target="_blank" rel="noopener noreferrer">
+      <div class="soft-card__img soft-card__img--video"><img src="../../media/videos/${esc(page.video.id)}.webp" alt="${esc(page.video.title)} video thumbnail" width="640" height="360" loading="lazy" decoding="async"></div>
+      <div class="soft-card__body"><h3>${esc(page.video.title)}</h3><p>${esc(page.video.text)}</p><span class="soft-card__meta">${esc(page.video.meta)}</span></div></a></section>
+
+  ` : ''}${page.glance ? `<section class="work__block" aria-labelledby="glance-h"><h2 id="glance-h">At a glance</h2>
     <ul class="glance">${page.glance.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
     ${page.stack ? `<ul class="chips" aria-label="Tech stack">${page.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}</section>` : ''}
 
@@ -155,5 +160,5 @@ ${(page.links || []).some((l) => l.wake) ? '<script src="../../live-status.js" d
 `;
   mkdirSync(join(ROOT, 'work', product), { recursive: true });
   writeFileSync(join(ROOT, 'work', product, 'index.html'), html);
-  console.log(`work/${product}/index.html  ${docs.docs.length} docs${docs.legacy ? ` + ${docs.legacy.length} original` : ''}${page.figma ? ' + Figma' : ''}${page.gallery ? ` + ${(html.match(/media\/craft\//g) || []).length} photos` : ''}`);
+  console.log(`work/${product}/index.html  ${docs.docs.length} docs${docs.legacy ? ` + ${docs.legacy.length} original` : ''}${page.video ? ' + video' : ''}${page.figma ? ' + Figma' : ''}${page.gallery ? ` + ${(html.match(/media\/craft\//g) || []).length} photos` : ''}`);
 }

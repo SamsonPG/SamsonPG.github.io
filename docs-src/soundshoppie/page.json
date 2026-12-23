@@ -20,6 +20,13 @@
     }
   ],
   "note": "Free hosting: the shop sleeps when nobody is using it, so the first visit can take up to a minute to open.",
+  "video": {
+    "id": "EKhRnjEeuRE",
+    "heading": "Walkthrough video",
+    "title": "SoundShoppie: e-commerce walkthrough",
+    "text": "The audio store from my Brototype MERN training: shop, cart, wishlist, checkout and the admin side. I designed the UI and logo; ChatGPT generated most of the code.",
+    "meta": "▶ 15:39 · Node.js · Express · MongoDB · 2023"
+  },
   "glance": [
     "102 routes and 11 MongoDB collections; server-rendered EJS pages with a shared product card and one price rule for every page.",
     "Order life cycle with cancel, return and refund-to-wallet; refunds and restocking are claimed atomically so they can only happen once.",
