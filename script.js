@@ -6,6 +6,7 @@
     { id: 'me', el: document.getElementById('me') },
     { id: 'home', el: document.getElementById('home') },
     { id: 'software', el: document.getElementById('software') },
+    { id: 'videos', el: document.getElementById('videos') },
     { id: 'path', el: document.getElementById('path') },
     { id: 'creative', el: document.getElementById('creative') },
     { id: 'faq', el: document.getElementById('faq') },
