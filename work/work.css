@@ -44,3 +44,13 @@
 .work-page .main.work { max-width: none; margin: 0; padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 4vw, 3rem) 3rem; }
 .work-page .work > * { max-width: 68rem; }
 @media (max-width: 959px) { .work-page .persona { display: none; } } /* phones: the dock's "Me" opens the profile on the homepage */
+/* Design case studies: screen gallery and question-and-answer decisions (page.screens, page.sections[].pairs). */
+.screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
+.screen { margin: 0; }
+.screen img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); background: var(--surface); }
+.screen--narrow { max-width: 15rem; }
+.screen figcaption { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
+.qa { margin: 0; max-width: 52rem; }
+.qa dt { margin-top: 1rem; font-weight: 650; color: var(--ink); }
+.qa dd { margin: .3rem 0 0; }
+

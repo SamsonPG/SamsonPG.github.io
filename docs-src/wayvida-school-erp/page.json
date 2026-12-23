@@ -1,0 +1,59 @@
+{
+  "name": "Apex School ERP · fee & dues dashboard",
+  "anchor": "creative",
+  "kicker": "Product design assessment for Wayvida · December 2026",
+  "summary": "A design assessment for Wayvida's Product Designer role: a fee and dues dashboard for Apex Educational Trust, a fictional school group with three campuses. Four screens in Figma, clickable desktop and mobile prototypes, and my written design decisions. Every name and figure is sample data from the brief or made up for the example.",
+  "links": [
+    { "label": "Desktop prototype", "href": "https://www.figma.com/proto/3aimqqE97oEDnIEeu7IEIK/Apex?node-id=3-2&starting-point-node-id=3%3A2&page-id=0%3A1&scaling=scale-down-width&content-scaling=fixed&hide-ui=1", "kind": "fill" },
+    { "label": "Mobile prototype", "href": "https://www.figma.com/proto/3aimqqE97oEDnIEeu7IEIK/Apex?node-id=3-1693&starting-point-node-id=3%3A1693&page-id=0%3A1&scaling=scale-down-width&content-scaling=fixed&hide-ui=1" },
+    { "label": "Walkthrough (PDF)", "href": "../../static/docs/wayvida-school-erp/Samson-P-G-Apex-School-ERP-walkthrough.pdf" }
+  ],
+  "note": "AI assistance, also stated in my submission: I used OpenAI Codex to help design and test the prototype, draft my answers and check the figures against the brief.",
+  "glance": [
+    "The brief: give a school group's chairman, finance team, principals and accounts staff one place to see fee collection, overdue dues and urgent work, across three campuses and several academic years.",
+    "I chose to focus on dues recovery: how staff check the campus, the academic year and the student's balance before they follow up with a family.",
+    "Four screens: the financial overview, the campus and year switcher, the dues recovery list and the phone layout, plus empty and loading states.",
+    "In the prototypes the Remind button opens a preview and never sends a message.",
+    "Sent the same day the brief arrived, 22 December 2026."
+  ],
+  "stack": ["Figma", "Clickable prototypes", "Responsive layout", "Inter", "Lucide icons", "OpenAI Codex (assist)"],
+  "sections": [
+    {
+      "title": "Design decisions",
+      "paras": ["The brief asked five questions. These are my answers, as submitted."],
+      "pairs": [
+        ["How do you prevent wrong-campus and wrong-year edits?", "The header keeps the campus and the academic year together. The switcher previews both choices before Apply. A past, audited year opens with a lock and a read-only label, and it has no payment, reminder or approval actions. A real service must still check the scope and the user's permissions again before any change is saved."],
+        ["How do you balance clarity and financial detail?", "The chairman sees three totals first. Each campus comparison bar shows a percentage and both rupee figures. Accounts staff can open a denser table with right-aligned amounts, age filters and one action per student. On phones the same information becomes stacked rows."],
+        ["What happens at 30 or more campuses?", "Pin All campuses and recent choices, then let people search by name, city or code. Group the other branches by region, show the school board under each name, and keep the selected year while searching, so the current context stays visible even when an item is filtered out."],
+        ["Why these actions?", "Seven uncleared cheques put ₹2,66,000 at risk, twelve concessions wait for a decision, and 104 students are more than 60 days overdue. Each item opens its own worklist, and a bursar can check the balance and the family before starting a reminder."],
+        ["What did you assume?", "₹14.40 Cr billed minus ₹11.16 Cr received leaves ₹3.24 Cr not collected, but the brief calls only ₹1.26 Cr overdue. I left the other ₹1.98 Cr unclassified instead of guessing, and I did not add cheque values to the arrears. Today's receipts count as part of the year to date. Student names, balances, receipts, attendance, admissions and the sample date are illustrative."]
+      ]
+    },
+    {
+      "title": "Interaction notes",
+      "list": [
+        "Orientation: a familiar left rail, calendar and receipt rows show where to act, and the pinned campus and year keep people oriented after they navigate.",
+        "Priorities: three headline amounts answer three questions (how much is collected, how much is overdue, what came in today). Secondary records open on demand.",
+        "Scan and compare: each amount sits beside its label, the campus bars share one scale, and tabular digits line amounts up down the ledger.",
+        "Attention: red is kept for arrears and risk, and each ledger row ends with the action that belongs to that student.",
+        "Control: one Apply changes both filters and recalculates every total; the draft can be cancelled, and the audited year has no write actions.",
+        "Touch and access: whole cards and option rows are targets, primary touch targets aim for 44 px, and the current choice shows a check and text, not colour alone.",
+        "Recovery: the reminder preview repeats the campus, year, student and amount before any message, and Cancel returns to the same filtered list."
+      ]
+    }
+  ],
+  "screensTitle": "Screens",
+  "screensIntro": "Desktop at 1440 px and phone at 390 px. Click a screen to open it full size.",
+  "screens": [
+    { "file": "apex-overview.webp", "alt": "Apex financial overview screen", "caption": "Financial overview: fees collected against billed, overdue dues and today's collections first, then a campus comparison and an action centre for bounced cheques, concessions and critical dues." },
+    { "file": "apex-switcher.webp", "alt": "Apex campus and academic year switcher", "caption": "Campus and year switcher: both choices are previewed together and apply only on Apply; a past, audited year is read-only." },
+    { "file": "apex-dues.webp", "alt": "Apex dues recovery list", "caption": "Dues recovery: students over 60 days overdue, with search, age filter, sorting and one Remind action per row." },
+    { "file": "apex-mobile.webp", "narrow": true, "alt": "Apex phone layout of overdue dues", "caption": "Phone layout: the same order as desktop, with each balance as its own card instead of a wide table." }
+  ],
+  "figma": {
+    "caption": "The desktop prototype. Choose Apex Public School and 2024–25, press Apply view, then open Critical dues.",
+    "embed": "https://embed.figma.com/proto/3aimqqE97oEDnIEeu7IEIK/Apex?node-id=3-2&starting-point-node-id=3%3A2&scaling=scale-down-width&content-scaling=fixed&hide-ui=1&embed-host=share",
+    "open": "https://www.figma.com/design/3aimqqE97oEDnIEeu7IEIK/Apex?node-id=3-2"
+  },
+  "ogImage": "static/docs/wayvida-school-erp/apex-overview.webp"
+}

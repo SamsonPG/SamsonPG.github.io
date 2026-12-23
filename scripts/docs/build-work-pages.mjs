@@ -104,7 +104,12 @@ ${CHROME}
     <ul class="glance">${page.glance.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
     ${page.stack ? `<ul class="chips" aria-label="Tech stack">${page.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}</section>` : ''}
 
-  ${page.code ? `<section class="work__block" aria-labelledby="code-h"><h2 id="code-h">Explore the code</h2>
+  ${(page.sections || []).map((sec, i) => `<section class="work__block" aria-labelledby="sec${i}-h"><h2 id="sec${i}-h">${esc(sec.title)}</h2>
+    ${(sec.paras || []).map((t) => `<p>${esc(t)}</p>`).join('\n    ')}
+    ${sec.list ? `<ul class="glance">${sec.list.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
+    ${sec.pairs ? `<dl class="qa">${sec.pairs.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join('')}</dl>` : ''}</section>`).join('\n\n  ')}${page.sections ? '\n\n  ' : ''}${page.screens ? `<section class="work__block" aria-labelledby="screens-h"><h2 id="screens-h">${esc(page.screensTitle || 'Screens')}</h2>
+    ${page.screensIntro ? `<p>${esc(page.screensIntro)}</p>` : ''}
+    <div class="screens">${page.screens.map((sc) => { const [w, h] = webpSize(join(ROOT, 'static', 'docs', product, sc.file)); return `<figure class="screen${sc.narrow ? ' screen--narrow' : ''}"><a href="../../static/docs/${product}/${sc.file}" target="_blank" rel="noopener" aria-label="Open ${esc(sc.alt)} full size"><img src="../../static/docs/${product}/${sc.file}" alt="${esc(sc.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></a><figcaption>${esc(sc.caption)}</figcaption></figure>`; }).join('\n      ')}</div></section>\n\n  ` : ''}${page.code ? `<section class="work__block" aria-labelledby="code-h"><h2 id="code-h">Explore the code</h2>
     <p>${esc(page.codeIntro || 'Public repositories. github.dev opens the code in a VS Code editor in your browser; GitDiagram draws an interactive map of the repository.')}</p>
     ${page.code.map((r) => `<div class="repo"><p class="repo__name">${esc(r.label)} <code>${esc(r.repo)}</code></p><div class="work__links">${[
       ['GitHub', `https://github.com/${r.repo}`], ['Open in VS Code (github.dev)', `https://github.dev/${r.repo}`], ['Interactive diagram (GitDiagram)', `https://gitdiagram.com/${r.repo}`],
