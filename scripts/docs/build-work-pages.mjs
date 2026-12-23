@@ -75,7 +75,7 @@ for (const product of products) {
 <title>${esc(page.name)} — case study · Samson P G</title>
 <meta name="description" content="${esc(page.summary)}">
 <link rel="canonical" href="${url}">
-<meta property="og:title" content="${esc(page.name)} — case study · Samson P G">
+${page.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:title" content="${esc(page.name)} — case study · Samson P G">
 <meta property="og:description" content="${esc(page.summary)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/${page.ogImage || `static/docs/${product}/${docs.docs[0].out}.jpg`}">
