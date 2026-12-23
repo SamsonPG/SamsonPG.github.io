@@ -1671,7 +1671,7 @@ section.block:target {
 }
 .soft-card:hover .soft-card__img img { transform: scale(1.04); }
 .soft-card__body { padding: 1rem 1.05rem 1.15rem; }
-.soft-card__body h3 {
+.soft-card__body :is(h3, h4) {
   margin: 0; font-family: "Inter Display", sans-serif;
   font-size: 1.15rem; letter-spacing: -0.02em;
 }
@@ -2566,7 +2566,11 @@ html.pv-lock { overflow: hidden; }
 .pv[data-mode="img"] .pv__stage:active { cursor: grabbing; }
 .pv[data-mode="pdf"] .pv__stage { overflow: auto; -webkit-overflow-scrolling: touch; }
 /* the site's img { display: block } would otherwise beat the hidden attribute */
-.pv__img[hidden], .pv__pdf[hidden] { display: none; }
+.pv__img[hidden], .pv__pdf[hidden], .pv__video[hidden] { display: none; }
+/* video: one 16:9 player, as large as the stage allows */
+.pv__video { position: absolute; inset: 0; display: grid; place-items: center; padding: clamp(8px, 2vw, 28px); }
+.pv__video iframe { width: min(100%, calc((100dvh - 120px) * 16 / 9)); aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 12px; background: #000; box-shadow: 0 18px 60px #000a; }
+.pv[data-mode="video"] .pv__tools :is([data-a="out"], [data-a="in"], [data-a="fit"], .pv__pct, .pv__dl) { display: none; }
 .pv__img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
 .pv__pdf { display: grid; justify-items: center; gap: 14px; padding: 14px 12px 40px; }
 .pv__pdf canvas { background: #fff; box-shadow: 0 6px 24px #0007; border-radius: 4px; }

@@ -1,17 +1,20 @@
 /**
- * viewer.js — in-page viewer for pictures and PDFs (no dependencies).
+ * viewer.js — in-page viewer for pictures, PDFs and YouTube videos (no dependencies).
  *
  * Pictures: links to .webp/.png/.jpg and photos in a .mosaic gallery open full screen, fitted to
  * the screen, with zoom buttons, wheel and pinch zoom, drag to pan, and ←/→ through a gallery.
  * PDFs: links to .pdf (not the Download buttons) render every page with pdf.js, which is
  * self-hosted in /vendor and only loaded when someone opens a PDF. If pdf.js fails to load, the
  * PDF opens in a new tab as before. Ctrl/⌘/middle-click keep the browser's normal behaviour.
+ * Videos: links to a YouTube video (youtube.com/watch?v= or youtu.be/) play here in a
+ * youtube-nocookie player that is only created on click; closing the viewer stops it.
  */
 (() => {
   const BASE = new URL('.', document.currentScript.src).href;
   const PDFJS = BASE + 'vendor/pdfjs-4.10.38/';
   const IMG_RE = /\.(webp|png|jpe?g)(\?|#|$)/i;
   const PDF_RE = /\.pdf(\?|#|$)/i;
+  const YT_RE = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/)([\w-]{11})/;
 
   const dlg = document.createElement('dialog');
   dlg.className = 'pv';
@@ -31,10 +34,10 @@
         <button type="button" data-a="close" aria-label="Close viewer">✕</button>
       </span>
     </div>
-    <div class="pv__stage" tabindex="-1"><img class="pv__img" alt=""><div class="pv__pdf"></div><p class="pv__msg" role="status"></p></div>`;
+    <div class="pv__stage" tabindex="-1"><img class="pv__img" alt=""><div class="pv__pdf"></div><div class="pv__video"></div><p class="pv__msg" role="status"></p></div>`;
   document.body.appendChild(dlg);
   const $ = (s) => dlg.querySelector(s);
-  const stage = $('.pv__stage'), img = $('.pv__img'), pdfBox = $('.pv__pdf'), msg = $('.pv__msg');
+  const stage = $('.pv__stage'), img = $('.pv__img'), pdfBox = $('.pv__pdf'), videoBox = $('.pv__video'), msg = $('.pv__msg');
 
   let mode = null, group = [], idx = 0;
   let s = 1, fit = 1, x = 0, y = 0;            // picture scale, fit scale, pan offset
@@ -153,11 +156,24 @@
   }
   function zoomPdf(f) { pdfScale = Math.min(Math.max(pdfScale * f, pdfFit * 0.5), pdfFit * 4); renderPdf(); }
 
+  // ---- videos -------------------------------------------------------------------------
+  function showVideo(id, title, href) {
+    $('.pv__title').textContent = title;
+    $('.pv__open').href = href;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    f.title = title || 'YouTube video';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play (error 153) without a referrer
+    videoBox.replaceChildren(f);
+  }
+
   // ---- open / close -------------------------------------------------------------------
   function open(kind) {
     mode = kind;
     dlg.dataset.mode = kind;
-    img.hidden = kind !== 'img'; pdfBox.hidden = kind !== 'pdf';
+    img.hidden = kind !== 'img'; pdfBox.hidden = kind !== 'pdf'; videoBox.hidden = kind !== 'video';
     $('[data-a="prev"]').hidden = $('[data-a="next"]').hidden = !(kind === 'img' && group.length > 1);
     if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('pv-lock'); }
     stage.focus();
@@ -165,7 +181,7 @@
   function close() { if (dlg.open) dlg.close(); }
   // Esc closes the dialog natively, so all clean-up lives on the close event.
   dlg.addEventListener('close', () => {
-    renderId++; pdfDoc = null; pdfBox.textContent = ''; img.removeAttribute('src'); msg.textContent = '';
+    renderId++; pdfDoc = null; pdfBox.textContent = ''; videoBox.textContent = ''; img.removeAttribute('src'); msg.textContent = '';
     document.documentElement.classList.remove('pv-lock'); mode = null;
   });
   dlg.addEventListener('click', (e) => { if (e.target === stage && mode === 'pdf') return; if (e.target === dlg) close(); });
@@ -178,6 +194,7 @@
     if (mode === 'pdf') ({ in: () => zoomPdf(1.25), out: () => zoomPdf(1 / 1.25), fit: () => { pdfScale = pdfFit; renderPdf(); } })[a]?.();
   });
   dlg.addEventListener('keydown', (e) => {
+    if (mode === 'video') return;
     if (mode === 'img' && e.key === 'ArrowRight' && group.length > 1) showImage(idx + 1);
     else if (mode === 'img' && e.key === 'ArrowLeft' && group.length > 1) showImage(idx - 1);
     else if (e.key === '+' || e.key === '=') mode === 'img' ? zoomImg(s * 1.25) : zoomPdf(1.25);
@@ -209,8 +226,13 @@
     if (im) { e.preventDefault(); openPicture(im); return; }
     const a = e.target.closest('a[href]');
     if (!a || a.hasAttribute('download') || dlg.contains(a)) return;
-    const href = a.href;
-    if (IMG_RE.test(href)) {
+    const href = a.href, yt = href.match(YT_RE);
+    if (yt) {
+      e.preventDefault();
+      const title = a.querySelector('h3, h4')?.textContent || a.querySelector('img')?.alt?.replace(/\s*video( thumbnail| poster)?$/i, '')
+        || a.closest('article')?.querySelector('h3')?.textContent || a.textContent.trim() || 'Video';
+      open('video'); showVideo(yt[1], title.trim(), href);
+    } else if (IMG_RE.test(href)) {
       e.preventDefault();
       const inner = a.querySelector('img');
       group = [{ src: href, alt: inner?.alt || a.getAttribute('aria-label') || '' }];
