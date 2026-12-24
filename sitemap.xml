@@ -2,55 +2,69 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://samsonpg.github.io/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://samsonpg.github.io/cv.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://samsonpg.github.io/work/trytokka/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://samsonpg.github.io/work/soundshoppie/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://samsonpg.github.io/work/design/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://samsonpg.github.io/work/llm-docs-lab/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://samsonpg.github.io/work/repo-mentor/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://samsonpg.github.io/work/try-tools/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://samsonpg.github.io/work/wayvida-school-erp/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://samsonpg.github.io/cite/</loc>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://samsonpg.github.io/llms.txt</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://samsonpg.github.io/llms-full.txt</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://samsonpg.github.io/ai.txt</loc>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://samsonpg.github.io/humans.txt</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
