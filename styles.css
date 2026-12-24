@@ -2388,6 +2388,19 @@ html[data-theme="dark"] .faq-item__q::after {
   text-underline-offset: 2px;
 }
 
+/* The YouTube banner as the page's last band: edge to edge of the main pane, never under the side menu. */
+.foot__banner {
+  display: block;
+  margin: 1.75rem calc(-1 * var(--stage-pad)) -3rem;
+  background: #1d1226;
+}
+.foot__banner img { width: 100%; height: auto; }
+.foot__banner:focus-visible { outline-offset: -3px; }
+@media (min-width: 960px) {
+  /* main has 15% side padding (of the pane); 15% of the pane = 15/70 of this column */
+  .foot__banner { margin-inline: calc(-15% / 0.7); }
+}
+
 .cite-page {
   max-width: 42rem;
   margin: 0 auto;
