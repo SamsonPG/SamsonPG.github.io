@@ -2078,6 +2078,28 @@ section.block:target {
   .creative-accordion__body { animation: none; }
   .creative-accordion__chevron { transition: none; }
 }
+/* Closed fold-outs: a light in print inks (cyan, magenta, yellow) runs round the border so they read as
+   something to open; it stops once opened. Without @property support the ring just stands still. */
+@property --ring {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.creative-accordion:not([open]) {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--ring), var(--line) 0 52%, #00aeef 70%, #ec008c 85%, #ffe600 97%, var(--line)) border-box;
+  animation: creative-ring 4.5s linear infinite;
+}
+.creative-accordion:not([open]):nth-of-type(2) { animation-delay: -1.5s; }
+.creative-accordion:not([open]):nth-of-type(3) { animation-delay: -3s; }
+@keyframes creative-ring {
+  to { --ring: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .creative-accordion:not([open]) { animation: none; }
+}
 
 .mosaic {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem;
