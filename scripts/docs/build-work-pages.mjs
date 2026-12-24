@@ -16,7 +16,9 @@ const INDEX = readFileSync(join(ROOT, 'index.html'), 'utf8').replace(/\r\n/g, '\
 const between = (a, b) => { const i = INDEX.indexOf(a), j = INDEX.indexOf(b, i); if (i < 0 || j < 0) throw new Error('index.html changed: ' + a); return INDEX.slice(i, j); };
 const up = (html) => html.replace(/(href|src)="\.\//g, '$1="../../').replace(/href="#/g, 'href="../../#').replace(/([\s,"])\.\/media\//g, '$1../../media/');
 const CHROME = up(between('<div class="pg-haven', '<div class="shell">'));
-const PERSONA = up(between('<aside class="persona"', '<main id="main"'));
+// The sidebar name is the homepage's h1; here the case study's own title is the page's one h1.
+const PERSONA = up(between('<aside class="persona"', '<main id="main"')).replace(/<h1( class="persona__name"[^>]*)>([\s\S]*?)<\/h1>/, '<p$1>$2</p>');
+if (PERSONA.includes('<h1')) throw new Error('persona sidebar still has an h1');
 // WebP size from its header (VP8 / VP8L / VP8X), so the page reserves the image's space.
 const webpSize = (file) => {
   const b = readFileSync(file); const t = b.toString('ascii', 12, 16);
@@ -67,18 +69,26 @@ for (const product of products) {
   const docsFile = join(SRC, product, 'docs.json');
   const docs = existsSync(docsFile) ? JSON.parse(readFileSync(docsFile, 'utf8')) : { docs: [] };
   const url = `${SITE}/work/${product}/`;
+  // Search results and link cards cut near 155 characters; the long summary stays on the page itself.
+  const description = page.description || page.summary;
+  if (description.length > 160) throw new Error(`${product}: description is ${description.length} characters (max 160): add page.json "description"`);
+  const ogImage = `${SITE}/${page.ogImage || `static/docs/${product}/${docs.docs[0].out}.jpg`}`;
   const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.name)} — case study · Samson P G</title>
-<meta name="description" content="${esc(page.summary)}">
+<meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 ${page.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:title" content="${esc(page.name)} — case study · Samson P G">
-<meta property="og:description" content="${esc(page.summary)}">
+<meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/${page.ogImage || `static/docs/${product}/${docs.docs[0].out}.jpg`}">
+<meta property="og:image" content="${ogImage}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(page.name)} — case study · Samson P G">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${ogImage}">
 <meta name="theme-color" content="#f8f6fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../media/favicon.png" type="image/png" sizes="64x64">

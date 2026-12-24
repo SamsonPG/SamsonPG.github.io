@@ -3,6 +3,7 @@
   "anchor": "repo-mentor",
   "kicker": "Lab · Codebase onboarding",
   "summary": "Point Repo Mentor at a repository and it builds a knowledge brain (stack, routes, imports, call graph, blast radius, coverage, dependency risk), then teaches it back with levels, playlists, quizzes and a day-1 report. No LLM at runtime: deterministic, private and air-gap friendly, with an MCP server for coding agents.",
+  "description": "Repo Mentor maps a repository (stack, routes, call graph, blast radius, coverage) and teaches it back with levels and quizzes. No LLM at runtime.",
   "links": [
     {
       "label": "Open Repo Mentor",

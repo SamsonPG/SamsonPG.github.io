@@ -3,6 +3,7 @@
   "anchor": "llm-docs-lab",
   "kicker": "AI · Retrieval, evaluated",
   "summary": "Ask a question about LLM provider pricing and get a cited answer from a fixed snapshot of seven documentation pages. Retrieval, evals, prompt-injection testing and a tool-calling agent: six parts sharing one core, so the evaluation measures what is deployed rather than a copy of it.",
+  "description": "Ask about LLM API pricing and get a cited answer from seven documentation pages. Retrieval, evals, prompt-injection tests and a tool-calling agent.",
   "links": [
     {
       "label": "Try it live",

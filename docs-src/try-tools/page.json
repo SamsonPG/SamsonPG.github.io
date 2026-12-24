@@ -3,6 +3,7 @@
   "anchor": "acsaven-products",
   "kicker": "Acsaven · Free browser tools + an npm package",
   "summary": "Three free web tools (TryQuickImg for images, TryDevSnip for developer utilities, TryCalculatingNow for calculators) and the acsaven.com hub: about 250 static Astro pages on Cloudflare Workers where every tool runs in the visitor's own browser, so files are never uploaded. The production gates they share are published on npm as @acsaven/astro-ops.",
+  "description": "Three free web tools for images, developer utilities and calculators, on about 250 static Astro pages. They run in your browser; files are never uploaded.",
   "links": [
     {
       "label": "TryQuickImg",

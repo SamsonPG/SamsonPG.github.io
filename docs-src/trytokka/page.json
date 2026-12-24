@@ -3,6 +3,7 @@
   "anchor": "software",
   "kicker": "Flagship SaaS · AI API spend monitoring",
   "summary": "TryTokka shows developers and small teams what they spend on AI APIs, before the bill arrives. Connect a provider once; a daily sync pulls usage from eight provider adapters, prices it from a self-updating catalogue and alerts by email, webhook, push or right inside VS Code with Scout. Built with Claude Code: I own the product, the architecture rules, the review and the testing.",
+  "description": "TryTokka shows developers and small teams their AI API spend before the bill arrives: eight providers, a daily sync and alerts. Built with Claude Code.",
   "links": [
     {
       "label": "Open trytokka.com",

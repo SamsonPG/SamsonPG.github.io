@@ -3,6 +3,7 @@
   "anchor": "soundshoppie",
   "kicker": "Independent ecommerce · 2023 → revived 2026",
   "summary": "A headphones and speakers shop with a real checkout: Node.js, Express, MongoDB and EJS, with cart, wishlist, wallet, coupons, cash on delivery and Razorpay and PayPal in test mode, plus a full admin panel. Built in 2023 as my training capstone; revived in December 2026 with Claude Code: a security review, a rebuilt catalogue, a responsive UI pass and real-browser tests.",
+  "description": "A headphones and speakers shop with cart, wallet, coupons, test Razorpay and PayPal, and an admin panel, on Node.js, Express and MongoDB. Revived in 2026.",
   "links": [
     {
       "label": "Open live shop",
